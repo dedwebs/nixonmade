@@ -20,12 +20,11 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f5f7fa" />
+    <meta name="theme-color" content="#f3eee4" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body class="home store">
@@ -45,223 +44,172 @@
       </div>
     </header>
     <main id="content" tabindex="-1">
-      <section class="studio-hero" aria-labelledby="hero-heading">
-        <p class="eyebrow">NixonMade · Tools for Mac admins</p>
+      <section class="bench" aria-labelledby="hero-heading">
         <h1 id="hero-heading">Mac admin tools that skip the busywork.</h1>
-        <p class="lede">
-          I manage Macs for a living. These are the tools I wanted on my
-          own desk: they finish the tedious part of the job, show you
-          exactly what they will touch, and wait for your OK.
-        </p>
-        <ul class="proof-row" aria-label="At a glance">
-          <li>Built by a working Jamf admin</li>
-          <li>Read first, change only on confirm</li>
-        </ul>
+        <div class="bench-copy">
+          <p class="eyebrow">Tools for Mac admins</p>
+          <p class="lede">
+            I manage Macs for a living. These are the tools I wanted on my
+            own desk: they finish the tedious part of the job, show you
+            exactly what they will touch, and wait for your OK.
+          </p>
+          <ul class="bench-notes" aria-label="At a glance">
+            <li>Built by a working Jamf admin</li>
+            <li>Reads first, changes only on confirm</li>
+          </ul>
+        </div>
       </section>
 
-      <section aria-labelledby="spotlight-heading">
-        <h2 id="spotlight-heading" class="visually-hidden">Products</h2>
-        <ul class="spotlight">
-          <li>
-            <div class="card-head">
-              <img class="app-icon" src="/img/fleet-sheets/app/icon-176.png" srcset="/img/fleet-sheets/app/icon-352.png 2x" alt="" width="64" height="64" />
-              <div>
-                <span class="card-kicker">Mac app</span>
-                <h3>Fleet Sheets <span class="price-tag">$29</span></h3>
-              </div>
-            </div>
-            <p class="spotlight-desc">
-                Turn a raw device export into a report you can send upstairs.
-                Drop in a CSV from Jamf Pro, Kandji, Intune, or Addigy and get
-                an Excel workbook with a summary, charts, and pivot tables.
-                No API keys, no MDM login.
-              </p>
-            <figure class="spotlight-shot">
-              <picture>
-                <source type="image/avif" srcset="/img/fleet-sheets/summary-640.avif 640w, /img/fleet-sheets/summary-960.avif 960w, /img/fleet-sheets/summary-1440.avif 1440w" sizes="(min-width: 900px) 32rem, calc(100vw - 5rem)" />
-                <source type="image/webp" srcset="/img/fleet-sheets/summary-640.webp 640w, /img/fleet-sheets/summary-960.webp 960w, /img/fleet-sheets/summary-1440.webp 1440w" sizes="(min-width: 900px) 32rem, calc(100vw - 5rem)" />
-                <img src="/img/fleet-sheets/summary-960.png" srcset="/img/fleet-sheets/summary-640.png 640w, /img/fleet-sheets/summary-960.png 960w" sizes="(min-width: 900px) 32rem, calc(100vw - 5rem)" width="960" height="350" alt="Sample data. The Fleet Sheets summary sheet, with example KPIs for computers, mobile devices, FileVault, OS version, check-in, and patch compliance. Not a customer fleet." fetchpriority="high" decoding="async" />
-              </picture>
-            </figure>
-            <div class="actions">
-              <a class="btn" data-checkout data-payment-link="plink_1UVcxz9YvevV3dxlEFkHsQlc" data-checkout-url="https://buy.stripe.com/aFabIVchb29k47r9FneQM02" aria-disabled="true">Get Fleet Sheets — $29</a>
-              <a class="text-link" href="/fleet-sheets/">See the workbook</a>
-            </div>
-          </li>
-          <li>
-            <div class="card-head">
-              <picture>
-                <source type="image/webp" srcset="/img/toolwarden/icon-176.webp 1x, /img/toolwarden/icon-352.webp 2x" />
-                <img class="app-icon" src="/img/toolwarden/icon-176.png" srcset="/img/toolwarden/icon-352.png 2x" alt="" width="64" height="64" />
-              </picture>
-              <div>
-                <span class="card-kicker">Desktop app and CLI · Works with Jamf Pro</span>
-                <h3>Toolwarden <span class="price-tag">Coming soon</span></h3>
-              </div>
-            </div>
-            <p class="spotlight-desc">
-                The Jamf Pro jobs you do every day, in one window. Look up a
-                Mac, clear stuck MDM commands, see how a policy is landing
-                across a group, and build privacy profiles. Nothing changes
-                until you click a green button and confirm.
-              </p>
-            <figure class="spotlight-shot">
-              <picture>
-                <source type="image/webp" srcset="/img/toolwarden/devices-580.webp 580w, /img/toolwarden/devices-1160.webp 1160w" sizes="(min-width: 900px) 32rem, calc(100vw - 5rem)" />
-                <img src="/img/toolwarden/devices-580.png" width="580" height="372" alt="Practice data. The Toolwarden Devices page showing a Mac with one failed MDM command and a green Flush failed MDM button." decoding="async" />
-              </picture>
-            </figure>
-            <div class="actions">
-              <a class="btn" href="/toolwarden/">See Toolwarden</a>
-              <a class="text-link" href="mailto:hello@nixonmade.com?subject=Toolwarden%20waitlist">Join the waitlist</a>
-            </div>
-          </li>
-          <li>
-            <div class="card-head">
-              <img class="app-icon" src="/stickler/stickler-icon.svg" alt="" width="64" height="64" />
-              <div>
-                <span class="card-kicker">Mac app</span>
-                <h3>Stickler <span class="price-tag">Free</span></h3>
-              </div>
-            </div>
-            <p class="spotlight-desc">
-                Make a bootable macOS USB installer in a few clicks. Pick a
-                Mac, pick an installer, pick a drive. Stickler writes the
-                stick and checks it. Every feature is free, with no account
-                and no tracking.
-              </p>
-            <figure class="spotlight-shot">
-              <img src="/img/stickler/spotlight.svg" width="1600" height="1000" alt="The Stickler app icon: a USB stick with a green check mark." decoding="async" />
-            </figure>
-            <div class="actions">
-              <a class="btn" href="/stickler/download">Download Stickler, free</a>
-              <a class="btn btn-secondary" href="/stickler/support/donate">Donate</a>
-              <a class="text-link" href="/stickler/">See Stickler</a>
-            </div>
-          </li>
-        </ul>
+      <section class="artifact" aria-labelledby="artifact-heading">
+        <figure>
+          <figcaption class="artifact-bar">
+            <span>Fleet Sheets · Summary sheet</span>
+            <span>Sample data, not a customer fleet</span>
+          </figcaption>
+          <picture>
+            <source type="image/avif" srcset="/img/fleet-sheets/summary-640.avif 640w, /img/fleet-sheets/summary-960.avif 960w, /img/fleet-sheets/summary-1440.avif 1440w" sizes="(min-width: 1260px) 76rem, calc(100vw - 2.5rem)" />
+            <source type="image/webp" srcset="/img/fleet-sheets/summary-640.webp 640w, /img/fleet-sheets/summary-960.webp 960w, /img/fleet-sheets/summary-1440.webp 1440w" sizes="(min-width: 1260px) 76rem, calc(100vw - 2.5rem)" />
+            <img src="/img/fleet-sheets/summary-960.png" srcset="/img/fleet-sheets/summary-640.png 640w, /img/fleet-sheets/summary-960.png 960w" sizes="(min-width: 1260px) 76rem, calc(100vw - 2.5rem)" width="960" height="350" alt="Sample data. The Fleet Sheets summary sheet, with example KPIs for computers, mobile devices, FileVault, OS version, check-in, and patch compliance. Not a customer fleet." fetchpriority="high" decoding="async" />
+          </picture>
+          <ul class="artifact-tabs" aria-hidden="true">
+            <li>Summary</li>
+            <li>Computers by OS</li>
+            <li>Pivots</li>
+            <li>Raw export</li>
+          </ul>
+        </figure>
+        <div class="artifact-buy">
+          <div>
+            <h2 id="artifact-heading">Fleet Sheets turns a device export into this.</h2>
+            <p>
+              Drop in a CSV from Jamf Pro, Kandji, Intune, or Addigy and get
+              an Excel workbook with a summary, charts, and pivot tables you
+              can send upstairs. No API keys, no MDM login.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn" data-checkout data-payment-link="plink_1UVcxz9YvevV3dxlEFkHsQlc" data-checkout-url="https://buy.stripe.com/aFabIVchb29k47r9FneQM02" aria-disabled="true">Get Fleet Sheets — $29</a>
+            <a class="text-link" href="/fleet-sheets/">See the whole workbook</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="catalog-heading">
+        <div class="catalog-head">
+          <h2 id="catalog-heading">Catalog</h2>
+          <p>9 tools · 2 shipping · 1 in beta</p>
+        </div>
+        <table class="catalog">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Runs on</th>
+              <th scope="col">Price</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Link</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th scope="rowgroup" colspan="5">For Mac admins</th></tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img src="/img/fleet-sheets/app/icon-176.png" alt="" width="36" height="36" /><span><strong><a href="/fleet-sheets/">Fleet Sheets</a></strong><span>Device export in, Excel report out.</span></span></span></th>
+              <td class="data">macOS 13+</td>
+              <td class="data price">$29</td>
+              <td class="data"><span class="state state-ok">Available</span></td>
+              <td class="go"><a href="/fleet-sheets/">Details</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img src="/stickler/stickler-icon.svg" alt="" width="36" height="36" /><span><strong><a href="/stickler/">Stickler</a></strong><span>Bootable macOS USB installers, checked.</span></span></span></th>
+              <td class="data">macOS 14+</td>
+              <td class="data price">Free</td>
+              <td class="data"><span class="state state-ok">v2.0.0</span></td>
+              <td class="go go-actions"><a class="btn" href="/stickler/download">Download</a> <a class="btn btn-secondary" href="/stickler/support/donate">Donate</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img src="/img/toolwarden/icon-176.png" alt="" width="36" height="36" /><span><strong><a href="/toolwarden/">Toolwarden</a></strong><span>Daily Jamf Pro jobs in one window, plus a CLI.</span></span></span></th>
+              <td class="data">macOS 14.4+</td>
+              <td class="data price">TBA</td>
+              <td class="data"><span class="state">Coming soon</span></td>
+              <td class="go"><a href="/toolwarden/">Details</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img src="/img/marks/field-kit.svg" alt="" width="36" height="36" /><span><strong><a href="/field-kit/">Field Kit</a></strong><span>PPPC templates, extension attributes, field guides.</span></span></span></th>
+              <td class="data">Jamf Pro</td>
+              <td class="data price">TBA</td>
+              <td class="data"><span class="state">Coming soon</span></td>
+              <td class="go"><a href="/field-kit/">Details</a></td>
+            </tr>
+            <tr class="group"><th scope="rowgroup" colspan="5">For developers</th></tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img src="/img/marks/ship-kit.svg" alt="" width="36" height="36" /><span><strong><a href="/ship-kit/">Ship Kit</a></strong><span>Scripts and a runbook for an internal TestFlight build.</span></span></span></th>
+              <td class="data">SwiftUI iOS</td>
+              <td class="data price">TBA</td>
+              <td class="data"><span class="state">Coming soon</span></td>
+              <td class="go"><a href="/ship-kit/">Details</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img src="/img/marks/relnotes.svg" alt="" width="36" height="36" /><span><strong><a href="/relnotes/">relnotes</a></strong><span>Release notes written from merged pull requests.</span></span></span></th>
+              <td class="data">GitHub</td>
+              <td class="data price">TBA</td>
+              <td class="data"><span class="state">Coming soon</span></td>
+              <td class="go"><a href="/relnotes/">Details</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img src="/img/marks/stencil-forge.svg" alt="" width="36" height="36" /><span><strong>Stencil Forge</strong><span>Color-separated stencil layers for Glowforge and Cricut.</span></span></span></th>
+              <td class="data">Desktop</td>
+              <td class="data price">TBA</td>
+              <td class="data"><span class="state">Coming soon</span></td>
+              <td class="go"></td>
+            </tr>
+            <tr class="group"><th scope="rowgroup" colspan="5">For after work</th></tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img src="/vault-atlas/img/icon-64.png" srcset="/vault-atlas/img/icon-128.png 2x" alt="" width="36" height="36" /><span><strong><a href="/vault-atlas/">Vault Atlas</a></strong><span>Unofficial Fallout 76 companion.</span></span></span></th>
+              <td class="data">iOS</td>
+              <td class="data price">TBA</td>
+              <td class="data"><span class="state state-beta">Open beta</span></td>
+              <td class="go"><a href="/vault-atlas/">Details</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="product-name"><img class="app-icon-photo" src="/kittiesolitare/standing-cat.webp" alt="" width="36" height="36" /><span><strong><a href="/kittiesolitare/">Kittie Solitare</a></strong><span>Cat-themed Klondike. No ads. Optional decks.</span></span></span></th>
+              <td class="data">iPhone, iPad</td>
+              <td class="data price">TBA</td>
+              <td class="data"><span class="state">Coming soon</span></td>
+              <td class="go"><a href="/kittiesolitare/">Details</a></td>
+            </tr>
+          </tbody>
+        </table>
         <p class="refund-line"><a href="/refunds/">Fleet Sheets refund policy</a></p>
       </section>
 
-      <section aria-labelledby="studio-products-heading">
-        <div class="section-intro">
-          <h2 id="studio-products-heading">On the bench</h2>
-          <p>Not for sale yet. Each one gets a buy button only when it is ready.</p>
-        </div>
-        <ul class="product-grid kits">
-          <li>
-            <a class="product-card" href="/field-kit/">
-              <span class="card-head">
-                <img class="app-icon" src="/img/marks/field-kit.svg" alt="" width="64" height="64" />
-                <span>
-                  <span class="card-kicker">Jamf Pro</span>
-                  <span class="card-title">Field Kit</span>
-                </span>
-              </span>
-              <span class="card-desc">Three PPPC profile templates, five extension attribute scripts, and two field guides.</span>
-              <span class="card-meta">Coming soon</span>
-            </a>
-          </li>
-          <li>
-            <a class="product-card" href="/ship-kit/">
-              <span class="card-head">
-                <img class="app-icon" src="/img/marks/ship-kit.svg" alt="" width="64" height="64" />
-                <span>
-                  <span class="card-kicker">SwiftUI iOS</span>
-                  <span class="card-title">Ship Kit</span>
-                </span>
-              </span>
-              <span class="card-desc">Scripts, agent skills, and a runbook for an internal TestFlight build.</span>
-              <span class="card-meta">Coming soon</span>
-            </a>
-          </li>
-          <li>
-            <a class="product-card" href="/relnotes/">
-              <span class="card-head">
-                <img class="app-icon" src="/img/marks/relnotes.svg" alt="" width="64" height="64" />
-                <span>
-                  <span class="card-kicker">Release notes</span>
-                  <span class="card-title">relnotes</span>
-                </span>
-              </span>
-              <span class="card-desc">Release notes written from merged pull requests.</span>
-              <span class="card-meta">Coming soon</span>
-            </a>
-          </li>
-          <li>
-            <a class="product-card" href="/kittiesolitare/">
-              <span class="card-head">
-                <img class="app-icon app-icon-photo" src="/kittiesolitare/standing-cat.webp" alt="" width="64" height="64" />
-                <span>
-                  <span class="card-kicker">iPhone and iPad</span>
-                  <span class="card-title">Kittie Solitare</span>
-                </span>
-              </span>
-              <span class="card-desc">Cat-themed Klondike. No ads. Optional decks.</span>
-              <span class="card-meta">Coming soon</span>
-            </a>
-          </li>
-          <li>
-            <a class="product-card" href="/vault-atlas/">
-              <span class="card-head">
-                <img class="app-icon" src="/vault-atlas/img/icon-64.png" srcset="/vault-atlas/img/icon-128.png 2x" alt="" width="64" height="64" />
-                <span>
-                  <span class="card-kicker">iOS</span>
-                  <span class="card-title">Vault Atlas</span>
-                </span>
-              </span>
-              <span class="card-desc">Unofficial Fallout 76 companion for iOS.</span>
-              <span class="card-meta">Open beta</span>
-            </a>
-          </li>
-          <li>
-            <article class="product-card">
-              <span class="card-head">
-                <img class="app-icon" src="/img/marks/stencil-forge.svg" alt="" width="64" height="64" />
-                <span>
-                  <span class="card-kicker">Desktop</span>
-                  <span class="card-title">Stencil Forge</span>
-                </span>
-              </span>
-              <span class="card-desc">Color-separated stencil layers for Glowforge and Cricut.</span>
-              <span class="card-meta">Coming soon</span>
-            </article>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="process-heading">
-        <div class="section-intro">
+      <section class="method" aria-labelledby="process-heading">
+        <div class="method-intro">
           <h2 id="process-heading">How these get made</h2>
           <p>
             I'm Joe Nixon, a Jamf admin and iOS developer. I run a small
             team of AI coding agents in Claude Code (engineers, QA,
             security, and release) and I decide what gets built and what
-            ships. Here's the process every tool goes through.
+            ships.
+          </p>
+          <p class="trust-links">
+            <a href="https://nixoreno.com" rel="noopener noreferrer">nixoreno.com</a>
+            <span class="dot" aria-hidden="true"> · </span>
+            <a href="https://github.com/dedwebs" rel="noopener noreferrer">GitHub</a>
           </p>
         </div>
-        <ol class="process-grid">
-          <li>
-            <span class="process-step">01</span>
-            <h3>It starts as a real chore</h3>
-            <p>Every tool begins as a job I kept doing by hand in Jamf Pro or a spreadsheet. If I don't need it at work, it doesn't get built.</p>
-          </li>
-          <li>
-            <span class="process-step">02</span>
-            <h3>Every change is checked</h3>
-            <p>Each change is its own pull request. It has to build, pass the tests, and clear a QA and security review before it merges.</p>
-          </li>
-          <li>
-            <span class="process-step">03</span>
-            <h3>Safe to try</h3>
-            <p>Tools read before they write and ask before they change anything. Toolwarden has a practice mode with fake data, so you can try every button safely.</p>
-          </li>
-        </ol>
-        <p class="trust-links">
-          <a href="https://nixoreno.com" rel="noopener noreferrer">nixoreno.com</a>
-          <span class="dot" aria-hidden="true"> · </span>
-          <a href="https://github.com/dedwebs" rel="noopener noreferrer">GitHub</a>
-        </p>
+        <dl>
+          <div>
+            <dt><span>Rule 1</span>It starts as a real chore</dt>
+            <dd>Every tool begins as a job I kept doing by hand in Jamf Pro or a spreadsheet. If I don't need it at work, it doesn't get built.</dd>
+          </div>
+          <div>
+            <dt><span>Rule 2</span>Every change is checked</dt>
+            <dd>Each change is its own pull request. It has to build, pass the tests, and clear a QA and security review before it merges.</dd>
+          </div>
+          <div>
+            <dt><span>Rule 3</span>Safe to try</dt>
+            <dd>Tools read before they write and ask before they change anything. Toolwarden has a practice mode with fake data, so you can try every button safely.</dd>
+          </div>
+        </dl>
       </section>
 
       <section class="closing" aria-labelledby="closing-heading">

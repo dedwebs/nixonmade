@@ -137,3 +137,61 @@
     color: #0b1220;
   }
 }
+
+/* Five steps, told in order: words on one side, the real window on the other. */
+.story {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px solid var(--rule);
+}
+
+.story-step {
+  display: grid;
+  gap: var(--space-4) var(--space-7);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.story-step-short {
+  padding: var(--space-4) 0;
+}
+
+.story-num {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.story-text h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.35rem;
+}
+
+.story-text p {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--muted);
+}
+
+.story .app-shot {
+  margin: 0;
+}
+
+.story .app-shot img {
+  display: block;
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .story-step {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+
+  .story-step-short {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
