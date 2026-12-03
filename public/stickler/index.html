@@ -14,12 +14,11 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f5f7fa" />
+    <meta name="theme-color" content="#f3eee4" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/stickler/stickler.css" />
   </head>
@@ -58,7 +57,7 @@
           <ul class="fact-row">
             <li>No tracking</li>
             <li>No account</li>
-            <li>Apple's own installers only</li>
+            <li>Apple's installers, signatures checked</li>
           </ul>
           <p class="fine">
             Needs macOS 14 Sonoma or later, on Apple silicon or Intel. Making a
@@ -75,56 +74,66 @@
         </figure>
       </section>
 
-      <section aria-labelledby="promises-heading">
-        <h2 id="promises-heading">What you can count on</h2>
-        <ul class="feature-grid">
-          <li>
-            <h3>No tracking</h3>
-            <p>No analytics, no telemetry, no ads. Stickler does not report what you do.</p>
-          </li>
-          <li>
-            <h3>No account</h3>
-            <p>Nothing to sign up for or sign in to. Download it and use it.</p>
-          </li>
-          <li>
-            <h3>Only Apple's installers</h3>
-            <p>Installers are downloaded from Apple, and their signatures are checked before anything is written to your drive.</p>
-          </li>
-        </ul>
-      </section>
-
       <section aria-labelledby="what-heading">
-        <h2 id="what-heading">What it does</h2>
-        <ol class="steps">
-          <li>Pick which macOS a Mac can run. Stickler shows the versions that Mac supports.</li>
-          <li>Pick an installer for one of those versions.</li>
-          <li>Pick the USB drive. Everything on it will be erased.</li>
-          <li>Write the stick.</li>
-          <li>Verify it, so you know the stick is good before you need it.</li>
-        </ol>
-        <div class="shot-row shot-grid">
-          <figure class="figure-slot app-shot">
-            <picture>
-              <source type="image/webp" srcset="/img/stickler/mac.webp" />
-              <img src="/img/stickler/mac.png" width="560" height="366" alt="Stickler's Which macOS can this Mac run? panel, showing this Mac can run macOS Ventura 13 to macOS Golden Gate 27, with a button to use the newest supported version." loading="lazy" decoding="async" />
-            </picture>
-            <figcaption>Pick a Mac. Look up any model, or use this one.</figcaption>
-          </figure>
-          <figure class="figure-slot app-shot">
-            <picture>
-              <source type="image/webp" srcset="/img/stickler/version.webp" />
-              <img src="/img/stickler/version.png" width="900" height="588" alt="Stickler's Which macOS version? step, with macOS Golden Gate 27.2.1 selected and Latest and Legacy tabs." loading="lazy" decoding="async" />
-            </picture>
-            <figcaption>Pick an installer. Latest, or Legacy for older Macs.</figcaption>
-          </figure>
-          <figure class="figure-slot app-shot">
-            <picture>
-              <source type="image/webp" srcset="/img/stickler/drive.webp" />
-              <img src="/img/stickler/drive.png" width="900" height="588" alt="Stickler's Plug in your USB stick step, waiting for a stick and warning that everything on it will be erased." loading="lazy" decoding="async" />
-            </picture>
-            <figcaption>Pick a drive. The list updates when you plug a stick in.</figcaption>
-          </figure>
+        <div class="section-intro">
+          <h2 id="what-heading">Five steps, one stick</h2>
+          <p>This is the whole app. Each step waits for you before the next one starts.</p>
         </div>
+        <ol class="story">
+          <li class="story-step">
+            <div class="story-text">
+              <span class="story-num">1/5</span>
+              <h3>Pick a Mac</h3>
+              <p>Look up any model, or use this one. Stickler shows the macOS versions that Mac supports.</p>
+            </div>
+            <figure class="app-shot">
+              <picture>
+                <source type="image/webp" srcset="/img/stickler/mac.webp" />
+                <img src="/img/stickler/mac.png" width="560" height="366" alt="Stickler's Which macOS can this Mac run? panel, showing this Mac can run macOS Ventura 13 to macOS Golden Gate 27, with a button to use the newest supported version." loading="lazy" decoding="async" />
+              </picture>
+            </figure>
+          </li>
+          <li class="story-step">
+            <div class="story-text">
+              <span class="story-num">2/5</span>
+              <h3>Pick an installer</h3>
+              <p>Latest, or Legacy for older Macs. Installers come from Apple, and their signatures are checked before anything is written.</p>
+            </div>
+            <figure class="app-shot">
+              <picture>
+                <source type="image/webp" srcset="/img/stickler/version.webp" />
+                <img src="/img/stickler/version.png" width="900" height="588" alt="Stickler's Which macOS version? step, with macOS Golden Gate 27.2.1 selected and Latest and Legacy tabs." loading="lazy" decoding="async" />
+              </picture>
+            </figure>
+          </li>
+          <li class="story-step">
+            <div class="story-text">
+              <span class="story-num">3/5</span>
+              <h3>Pick a drive</h3>
+              <p>The list updates when you plug a stick in. Everything on it will be erased, and Stickler says so before it starts.</p>
+            </div>
+            <figure class="app-shot">
+              <picture>
+                <source type="image/webp" srcset="/img/stickler/drive.webp" />
+                <img src="/img/stickler/drive.png" width="900" height="588" alt="Stickler's Plug in your USB stick step, waiting for a stick and warning that everything on it will be erased." loading="lazy" decoding="async" />
+              </picture>
+            </figure>
+          </li>
+          <li class="story-step story-step-short">
+            <div class="story-text">
+              <span class="story-num">4/5</span>
+              <h3>Write the stick</h3>
+              <p>Stickler writes the installer to the drive and shows its progress.</p>
+            </div>
+          </li>
+          <li class="story-step story-step-short">
+            <div class="story-text">
+              <span class="story-num">5/5</span>
+              <h3>Verify it</h3>
+              <p>Stickler checks the finished stick, so you know it's good before you need it.</p>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section aria-labelledby="boot-heading">

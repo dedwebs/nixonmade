@@ -20,12 +20,11 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f5f7fa" />
+    <meta name="theme-color" content="#f3eee4" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body class="product store">
@@ -45,7 +44,7 @@
       </div>
     </header>
     <main id="content" tabindex="-1">
-      <section class="hero" aria-labelledby="product-heading">
+      <section class="hero hero-solo" aria-labelledby="product-heading">
         <div class="hero-copy">
           <p class="back-row"><a class="back" href="/">NixonMade</a></p>
           <picture>
@@ -75,12 +74,36 @@
             <li>Practice mode built in</li>
           </ul>
         </div>
-        <figure class="hero-shot">
-          <picture>
-            <source type="image/webp" srcset="/img/toolwarden/devices-580.webp 580w, /img/toolwarden/devices-1160.webp 1160w" sizes="(min-width: 960px) 29rem, calc(100vw - 2.5rem)" />
-            <img src="/img/toolwarden/devices-580.png" width="580" height="372" alt="Practice data. The Toolwarden Devices page showing a Mac that is stale and has one failed MDM command, with a green Flush failed MDM button and a red Flush pending and failed button." fetchpriority="high" decoding="async" />
-          </picture>
-          <figcaption>Devices: one Mac, its check-in, and its stuck MDM commands. Practice data.</figcaption>
+      </section>
+
+      <section aria-labelledby="tour-heading">
+        <div class="section-intro">
+          <h2 id="tour-heading">One Mac, one window</h2>
+          <p>The Devices page in Practice mode. The Mac and its commands are sample data.</p>
+        </div>
+        <figure class="annotated">
+          <div class="annotated-shot">
+            <picture>
+              <source type="image/webp" srcset="/img/toolwarden/devices-580.webp 580w, /img/toolwarden/devices-1160.webp 1160w" sizes="(min-width: 1260px) 76rem, calc(100vw - 2.5rem)" />
+              <img src="/img/toolwarden/devices-580.png" width="580" height="372" alt="Practice data. The Toolwarden Devices page showing a Mac that is stale and has one failed MDM command, with a green Flush failed MDM button and a red Flush pending and failed button." fetchpriority="high" decoding="async" />
+            </picture>
+            <span class="pin pin-1" aria-hidden="true">1</span>
+            <span class="pin pin-2" aria-hidden="true">2</span>
+            <span class="pin pin-3" aria-hidden="true">3</span>
+            <span class="pin pin-4" aria-hidden="true">4</span>
+            <span class="pin pin-5" aria-hidden="true">5</span>
+            <span class="pin pin-6" aria-hidden="true">6</span>
+          </div>
+          <figcaption>
+            <ol class="pin-notes">
+              <li><strong>Practice or production.</strong> The header always says which server you're pointed at.</li>
+              <li><strong>Each job is a tab.</strong> Devices, Deployments, Packages, Policies, Groups, Inspect, and Privacy.</li>
+              <li><strong>Look up a Mac</strong> by serial number or name. Recent lookups stay one click away.</li>
+              <li><strong>Trouble shows first.</strong> Stale check-in, managed state, and failed or pending MDM commands, as chips.</li>
+              <li><strong>Writes are buttons, with a confirm.</strong> Flushing pending commands also asks you to type the computer name.</li>
+              <li><strong>The failed command itself,</strong> with when it failed, so you know what you're clearing.</li>
+            </ol>
+          </figcaption>
         </figure>
       </section>
 
@@ -101,41 +124,37 @@
       </section>
 
       <section aria-labelledby="features-heading">
-        <h2 id="features-heading">What it does</h2>
-        <ul class="feature-grid">
-          <li>
-            <h3>Devices</h3>
-            <p>Look up a Mac by serial number or name. See last check-in, inventory, and failed or pending MDM commands. Flush failed commands after you confirm.</p>
-          </li>
-          <li>
-            <h3>Deployments</h3>
-            <p>Pick a group and a policy to see which Macs completed, failed, or have not run it yet. Or open one Mac's policy logs.</p>
-          </li>
-          <li>
-            <h3>Packages</h3>
-            <p>Build installer packages with the Inlet packaging window, then hand a package already in Jamf Pro to a policy.</p>
-          </li>
-          <li>
-            <h3>Policies</h3>
-            <p>Create or update a policy with a custom trigger, a package, and a static group scope. Preview the XML before you save.</p>
-          </li>
-          <li>
-            <h3>Groups</h3>
-            <p>Preview a CSV against a static group, apply the additions, and undo the last apply. Smart groups are left alone.</p>
-          </li>
-          <li>
-            <h3>Inspect</h3>
-            <p>Open a local .pkg to see its payload, scripts, and nested packages. Check its signature, sign a copy, or write an unsigned copy to repack.</p>
-          </li>
-          <li>
-            <h3>Privacy</h3>
-            <p>Build PPPC profiles for Full Disk Access, Accessibility, Automation, and more. Drop in an app, edit an existing profile, export a signed .mobileconfig, or upload it.</p>
-          </li>
-          <li>
-            <h3>Practice mode</h3>
-            <p>A built-in mock Jamf Pro server runs on your Mac with sample packages, groups, and devices. Try every button before you point it at production.</p>
-          </li>
-        </ul>
+        <h2 id="features-heading">The other tabs</h2>
+        <dl class="spec-list">
+          <div>
+            <dt>Deployments</dt>
+            <dd>Pick a group and a policy to see which Macs completed, failed, or have not run it yet. Or open one Mac's policy logs.</dd>
+          </div>
+          <div>
+            <dt>Packages</dt>
+            <dd>Build installer packages with the Inlet packaging window, then hand a package already in Jamf Pro to a policy.</dd>
+          </div>
+          <div>
+            <dt>Policies</dt>
+            <dd>Create or update a policy with a custom trigger, a package, and a static group scope. Preview the XML before you save.</dd>
+          </div>
+          <div>
+            <dt>Groups</dt>
+            <dd>Preview a CSV against a static group, apply the additions, and undo the last apply. Smart groups are left alone.</dd>
+          </div>
+          <div>
+            <dt>Inspect</dt>
+            <dd>Open a local .pkg to see its payload, scripts, and nested packages. Check its signature, sign a copy, or write an unsigned copy to repack.</dd>
+          </div>
+          <div>
+            <dt>Privacy</dt>
+            <dd>Build PPPC profiles for Full Disk Access, Accessibility, Automation, and more. Drop in an app, edit an existing profile, export a signed .mobileconfig, or upload it.</dd>
+          </div>
+          <div>
+            <dt>Practice mode</dt>
+            <dd>A built-in mock Jamf Pro server runs on your Mac with sample packages, groups, and devices. Try every button before you point it at production.</dd>
+          </div>
+        </dl>
       </section>
 
       <section aria-labelledby="shots-heading">
