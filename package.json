@@ -4,8 +4,11 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "deploy:feed": "wrangler deploy -c workers/vault-atlas-feed/wrangler.jsonc",
     "test": "vitest run",
+    "test:feed": "vitest run --root workers/vault-atlas-feed",
     "typecheck": "tsc --noEmit",
+    "typecheck:feed": "tsc --noEmit -p workers/vault-atlas-feed",
     "e2e:download": "node scripts/e2e-download.mjs",
     "approve": "python3 -m http.server 8765 --directory catalog/halloween-gothic-2026"
   },
