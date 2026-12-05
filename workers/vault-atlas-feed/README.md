@@ -13,8 +13,11 @@ Every 5 minutes a Cron Trigger fetches
 
 1. requires HTTP 200, no redirect, at most 256 KiB, valid UTF-8;
 2. checks it against `now-live.schema.json` (schemaVersion exactly 1);
-3. rejects an `updatedAt` more than 36 h in the future;
-4. writes KV only if it is new and its `updatedAt` is later than the copy held.
+3. rejects an `updatedAt` more than 24 h in the future (the same limit as the repo's
+   `validate_feed.py`);
+4. writes KV only if the bytes are new and its `updatedAt` is later than the copy held,
+   or the same (a hand fix on `main` without a new `updatedAt`). An older `updatedAt` is
+   always refused, and a same-dated feed never replaces the fix with the copy it replaced.
 
 On a write the old copy moves to `now-live:last-good` and the new one goes to
 `now-live:current`. Any failure writes nothing, so the last good copy keeps being served.
@@ -35,21 +38,16 @@ response is cacheable for 60 s.
 Logs are live-tail only (`persist: false`) and Logpush is off. The code logs one outcome
 line per cron run and nothing about requests.
 
-## One-time setup (Joe)
+## One-time setup (done)
 
-From a clean worktree of `origin/main`:
+The KV namespace `vault-atlas-feed` exists; its id is in `workers/vault-atlas-feed/wrangler.jsonc`
+(`kv_namespaces`, binding `FEED`). The id is not a secret. Nothing else needs setting up.
+To deploy, make a clean worktree of `origin/main` first:
 
 ```sh
 git -C ~/nixonmade fetch origin
 git -C ~/nixonmade worktree add ~/nixonmade-deploy-feed origin/main
-cd ~/nixonmade-deploy-feed
-npm ci
-npx wrangler kv namespace create vault-atlas-feed
 ```
-
-Paste the printed `id` over `REPLACE_WITH_KV_NAMESPACE_ID` in
-`workers/vault-atlas-feed/wrangler.jsonc`, commit that through a PR, merge, and pull.
-(The id is not a secret.) Deploying with the placeholder fails, which is intended.
 
 ## Deploy
 
@@ -75,8 +73,22 @@ diff <(curl -s https://nixonmade.com/api/vault-atlas/now-live.json) <(curl -s ht
 npx wrangler tail nixonmade-vault-atlas-feed   # live cron outcome lines
 ```
 
-Roll back: `npx wrangler delete nixonmade-vault-atlas-feed` removes the Worker, route and
-cron; the KV namespace stays until deleted by hand.
+Roll back: `npx wrangler delete -c workers/vault-atlas-feed/wrangler.jsonc` (from the
+worktree root) removes the Worker, route and cron; the KV namespace stays until deleted by hand.
+
+## Clearing stuck data in KV
+
+If KV holds a feed that later ones can't replace (for example one dated far ahead from
+before the 24 h limit), fix `feed/now-live.json` on `main` first, then delete both keys:
+
+```sh
+cd ~/nixonmade-deploy-feed
+npx wrangler kv key delete --binding FEED --remote -c workers/vault-atlas-feed/wrangler.jsonc now-live:current
+npx wrangler kv key delete --binding FEED --remote -c workers/vault-atlas-feed/wrangler.jsonc now-live:last-good
+```
+
+The route answers `503` until the next cron run (within 5 minutes) stores the repo copy
+again. Clients keep their cached copy meanwhile.
 
 ## Limits
 

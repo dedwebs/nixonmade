@@ -9,8 +9,8 @@ export const KEY_CURRENT = "now-live:current";
 export const KEY_LAST_GOOD = "now-live:last-good";
 export const MAX_FEED_BYTES = 256 * 1024;
 // A feed dated further ahead than this is rejected, so one bad date can't
-// lock out every later update.
-export const MAX_FUTURE_MS = 36 * 60 * 60 * 1000;
+// lock out every later update. Matches vaultatlas-site validate_feed.py (24 h).
+export const MAX_FUTURE_MS = 24 * 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 10_000;
 
 export interface StoredMeta {
@@ -206,7 +206,7 @@ export type RefreshOutcome =
 
 /**
  * One cron run. Writes KV only when the source feed is valid and newer than
- * what we hold. On any failure nothing is written, so the stored copy stays.
+ * what we hold, or has the same updatedAt with different bytes (a hand fix). On any failure nothing is written, so the stored copy stays.
  */
 export async function refreshFeed(kv: KVNamespace, fetcher: typeof fetch, nowMs: number): Promise<RefreshOutcome> {
   const body = await fetchSource(fetcher);
@@ -224,8 +224,22 @@ export async function refreshFeed(kv: KVNamespace, fetcher: typeof fetch, nowMs:
   if (current) {
     if (current.meta.etag === etag) return { outcome: "unchanged" };
     const held = validateFeed(current.body, Number.POSITIVE_INFINITY);
-    if (held.ok && check.updatedAtMs <= held.updatedAtMs) {
+    if (held.ok && check.updatedAtMs < held.updatedAtMs) {
       return { outcome: "kept-last-good", reason: "not-newer" };
+    }
+    // Same updatedAt, different bytes: a hand fix on the repo. Accept it, but
+    // never step back to the copy it replaced (a stale raw.githubusercontent
+    // cache could still hand us that one for a few minutes).
+    if (held.ok && check.updatedAtMs === held.updatedAtMs) {
+      let previous: StoredFeed | null;
+      try {
+        previous = await readStored(kv, KEY_LAST_GOOD);
+      } catch {
+        return { outcome: "kept-last-good", reason: "kv-read" };
+      }
+      if (previous && previous.meta.etag === etag) {
+        return { outcome: "kept-last-good", reason: "not-newer" };
+      }
     }
   }
 
