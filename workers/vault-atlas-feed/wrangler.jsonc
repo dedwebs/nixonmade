@@ -1,0 +1,25 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // Separate from the payments Worker in ../../src. It shares no code, no
+  // bindings and no secrets with checkout. It holds no secrets at all.
+  "name": "nixonmade-vault-atlas-feed",
+  "account_id": "f90a11b318e5ebe6d6a3256d3c3566de",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-15",
+  // Reachable only on the route below, not on workers.dev or preview URLs.
+  "workers_dev": false,
+  "preview_urls": false,
+  // A route on the zone takes precedence over the nixonmade Custom Domain for
+  // this path, so the payments Worker never sees these requests.
+  "routes": [{ "pattern": "nixonmade.com/api/vault-atlas/*", "zone_name": "nixonmade.com" }],
+  // Pull the repo feed every 5 minutes.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Namespace "vault-atlas-feed", created Dec 4 2026.
+  "kv_namespaces": [{ "binding": "FEED", "id": "6cea1de712eb43da8def76b19b72b3c0" }],
+  // Live tail only. Nothing is stored and nothing is pushed anywhere.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "persist": false }
+  },
+  "logpush": false
+}

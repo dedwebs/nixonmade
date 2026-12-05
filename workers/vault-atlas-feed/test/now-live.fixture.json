@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03T00:30:00Z",
+  "events": [
+    {
+      "id": "mutated-public-events-2026-nov",
+      "title": "Mutated Public Events",
+      "start": "2026-11-24T12:00:00-05:00",
+      "end": "2026-12-01T12:00:00-05:00",
+      "blurb": "Public events spawn in mutated form."
+    },
+    {
+      "id": "treasure-hunter-double-mutations-2026-12-03",
+      "title": "Treasure Hunter and Double Mutations",
+      "start": "2026-12-03T12:00:00-05:00",
+      "end": "2026-12-07T12:00:00-05:00",
+      "blurb": "Treasure Hunter runs alongside boosted mutation effects for the long weekend."
+    },
+    {
+      "id": "holiday-scorched-2026-12-15",
+      "title": "Holiday Scorched",
+      "start": "2026-12-15T12:00:00-05:00",
+      "end": "2026-12-29T12:00:00-05:00",
+      "blurb": "Festive Scorched event returns for two weeks."
+    }
+  ],
+  "season": {
+    "id": "season-27",
+    "number": 27,
+    "title": "You're S.P.E.C.I.A.L.",
+    "subtitle": "World Pets update · Legacy Season: City of Steel",
+    "start": "2026-12-01T10:00:00-05:00",
+    "endEstimate": null
+  },
+  "nukeCodes": {
+    "label": "Nov 27 – Dec 3, 2026",
+    "validFrom": "2026-11-27T00:00:00Z",
+    "validTo": "2026-12-04T00:00:00Z",
+    "alpha": "37148779",
+    "bravo": "60715190",
+    "charlie": "46479683",
+    "sources": [
+      "https://nukaknights.com/",
+      "https://fo76challenges.com/nuke-codes"
+    ],
+    "notes": "Unofficial fan-decoded silo launch codes. Rotate weekly — verify against community sources before a launch. Not affiliated with Bethesda."
+  }
+}

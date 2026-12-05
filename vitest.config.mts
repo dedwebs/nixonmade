@@ -1,5 +1,5 @@
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 const testBindings = {
   STRIPE_RESTRICTED_KEY: "rk_test_unit_test_key_not_real_0001",
@@ -42,6 +42,8 @@ const testBindings = {
 export default defineConfig({
   test: {
     fileParallelism: false,
+    // The feed Worker has its own config: npm run test:feed
+    exclude: [...configDefaults.exclude, "workers/**"],
   },
   plugins: [
     cloudflareTest({
