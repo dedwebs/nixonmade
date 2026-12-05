@@ -331,6 +331,61 @@ button:focus-visible {
   text-align: center;
 }
 
+/* Nuke Codes widget example: a real Home Screen crop, framed like the
+   screenshots. No glow; the caption marks the codes as expired. */
+.widget-demo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.widget-figure {
+  margin: 0;
+  width: min(100%, 300px);
+}
+
+.widget-frame {
+  border: var(--hairline) solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.widget-frame img {
+  width: 100%;
+  height: auto;
+}
+
+.widget-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--label);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.widget-figure figcaption strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.widget-copy {
+  max-width: 34rem;
+}
+
+@media (min-width: 700px) {
+  .widget-demo {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .widget-copy {
+    padding-top: 0.25rem;
+  }
+}
+
 .features {
   display: grid;
   grid-template-columns: 1fr;
