@@ -67,6 +67,7 @@ describe("validateFeed", () => {
     ["schema string", feed({ schemaVersion: "1" }), "schema-version"],
     ["no updatedAt", feed({ updatedAt: undefined }), "updated-at"],
     ["far future", feed({ updatedAt: "2026-12-10T00:00:00Z" }), "updated-at-future"],
+    ["25 h ahead", feed({ updatedAt: "2026-12-04T13:00:00Z" }), "updated-at-future"],
     ["events not array", feed({ events: {} }), "events"],
     ["event missing id", feed({ events: [{ title: "x", blurb: "y", start: "2026-12-01", end: "2026-12-02" }] }), "event"],
     ["event bad end", feed({ events: [{ id: "a", title: "x", blurb: "y", start: "2026-12-01", end: "soon" }] }), "event"],
@@ -76,6 +77,11 @@ describe("validateFeed", () => {
     ["sources wrong", feed({ nukeCodes: { ...fixture.nukeCodes, sources: [1] } }), "nuke-codes"],
   ])("rejects %s", (_name, body, reason) => {
     expect(validateFeed(body, NOW)).toEqual({ ok: false, reason });
+  });
+
+  it("accepts a feed dated up to 24 h ahead", () => {
+    expect(validateFeed(feed({ updatedAt: "2026-12-04T11:00:00Z" }), NOW).ok).toBe(true);
+    expect(validateFeed(feed({ updatedAt: "2026-12-04T12:00:00Z" }), NOW).ok).toBe(true);
   });
 
   it("accepts blank codes and null optional dates", () => {
@@ -118,14 +124,40 @@ describe("refreshFeed", () => {
     expect(await env.FEED.get(KEY_LAST_GOOD)).toBe(first);
   });
 
-  it("refuses an older or same-dated but different feed", async () => {
+  it("refuses an older feed", async () => {
     const first = feed();
     await refreshFeed(env.FEED, source(first), NOW);
     const older = feed({ updatedAt: "2026-12-02T00:00:00Z" });
-    const sameDate = feed({ events: [] });
     expect(await refreshFeed(env.FEED, source(older), NOW)).toEqual({ outcome: "kept-last-good", reason: "not-newer" });
-    expect(await refreshFeed(env.FEED, source(sameDate), NOW)).toEqual({ outcome: "kept-last-good", reason: "not-newer" });
     expect(await env.FEED.get(KEY_CURRENT)).toBe(first);
+  });
+
+  it("accepts a same-dated hand fix and serves it with a new ETag", async () => {
+    const first = feed();
+    const fixed = feed({ events: [] });
+    await refreshFeed(env.FEED, source(first), NOW);
+    expect(await refreshFeed(env.FEED, source(fixed), NOW)).toEqual({ outcome: "updated", updatedAt: fixture.updatedAt });
+    expect(await env.FEED.get(KEY_CURRENT)).toBe(fixed);
+    expect(await env.FEED.get(KEY_LAST_GOOD)).toBe(first);
+    const res = await serve(new Request(URL_FEED), env.FEED);
+    expect(res.headers.get("etag")).toBe(await etagFor(fixed));
+    expect(res.headers.get("etag")).not.toBe(await etagFor(first));
+  });
+
+  it("does not step back to the copy a same-dated fix replaced", async () => {
+    const first = feed();
+    const fixed = feed({ events: [] });
+    await refreshFeed(env.FEED, source(first), NOW);
+    await refreshFeed(env.FEED, source(fixed), NOW);
+    expect(await refreshFeed(env.FEED, source(first), NOW)).toEqual({ outcome: "kept-last-good", reason: "not-newer" });
+    expect(await env.FEED.get(KEY_CURRENT)).toBe(fixed);
+  });
+
+  it("refuses an older feed even after a same-dated fix", async () => {
+    await refreshFeed(env.FEED, source(feed()), NOW);
+    await refreshFeed(env.FEED, source(feed({ events: [] })), NOW);
+    const older = feed({ updatedAt: "2026-12-02T23:00:00Z", events: [] , season: { ...fixture.season, title: "old" } });
+    expect(await refreshFeed(env.FEED, source(older), NOW)).toEqual({ outcome: "kept-last-good", reason: "not-newer" });
   });
 
   it.each([
