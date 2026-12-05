@@ -14,8 +14,8 @@
   "routes": [{ "pattern": "nixonmade.com/api/vault-atlas/*", "zone_name": "nixonmade.com" }],
   // Pull the repo feed every 5 minutes.
   "triggers": { "crons": ["*/5 * * * *"] },
-  // Joe creates this namespace once and pastes its id here (see README.md).
-  "kv_namespaces": [{ "binding": "FEED", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }],
+  // Namespace "vault-atlas-feed", created Dec 4 2026.
+  "kv_namespaces": [{ "binding": "FEED", "id": "6cea1de712eb43da8def76b19b72b3c0" }],
   // Live tail only. Nothing is stored and nothing is pushed anywhere.
   "observability": {
     "enabled": true,
