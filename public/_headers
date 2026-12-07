@@ -8,6 +8,26 @@
   Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
+# Hidden from the site (Dec 2026): pages stay reachable by URL, unlinked.
+# /kittiesolitare/privacy/ and /support/ stay indexable for App Store Connect.
+/kittiesolitare
+  X-Robots-Tag: noindex
+
+/kittiesolitare/
+  X-Robots-Tag: noindex
+
+/field-kit
+  X-Robots-Tag: noindex
+
+/field-kit/*
+  X-Robots-Tag: noindex
+
+/docs/field-kit
+  X-Robots-Tag: noindex
+
+/docs/field-kit/*
+  X-Robots-Tag: noindex
+
 # Ship Kit checkout is closed.
 /ship-kit
   X-Robots-Tag: noindex
