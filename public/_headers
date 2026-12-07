@@ -21,6 +21,13 @@
 /docs/ship-kit/*
   X-Robots-Tag: noindex
 
+# Made to order is a preview page.
+/made-to-order
+  X-Robots-Tag: noindex
+
+/made-to-order/*
+  X-Robots-Tag: noindex
+
 # relnotes is not on sale.
 /relnotes
   X-Robots-Tag: noindex
