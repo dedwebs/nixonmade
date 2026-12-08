@@ -113,13 +113,13 @@
         <h2 id="highlights-heading">What's in the report</h2>
         <p>One Excel workbook. A sheet is added only when your export has the columns it needs. Anything skipped is listed on the Summary, with the reason.</p>
         <dl class="spec-list">
-          <div><dt>Summary</dt><dd>Computers, mobile devices, % FileVault encrypted, % on the current macOS, % checked in within 30 days, patch compliance, computers needing attention, unmanaged computers, unsupervised mobile devices, duplicate serials, and the security figures below.</dd></div>
+          <div><dt>Summary</dt><dd>Computers, mobile devices, % FileVault encrypted, % on the current macOS, % checked in within 30 days (you can change the number of days), patch compliance, computers needing attention, unmanaged computers, unsupervised mobile devices, duplicate serials, and the security figures below.</dd></div>
           <div><dt>Needs Attention</dt><dd>One row per computer with every problem spelled out (stale, not encrypted, behind on macOS, behind on patches, SIP, firewall or Gatekeeper off, duplicate serial), worst first.</dd></div>
           <div><dt>Security Settings</dt><dd>SIP, firewall and Gatekeeper status. Also on the Summary: computers 2+ major macOS releases behind, not restarted in 30+ days, batteries at 1000+ cycles, and Intel vs Apple silicon.</dd></div>
           <div><dt>Compliance</dt><dd>% encrypted, % on current macOS and % checked in, by department and by building, with charts.</dd></div>
           <div><dt>Breakdowns</dt><dd>Computers by OS, by major version and by model. FileVault status, check-in age, Apple silicon vs Intel. Mobile devices by OS, major version and model. Each has a chart.</dd></div>
           <div><dt>Patches</dt><dd>Patch status, Patch by Title ranked by % behind, and the computers behind on the most titles.</dd></div>
-          <div><dt>Pivots</dt><dd>Real Excel PivotTables (up to 6) on the device tables, which you can filter and rearrange.</dd></div>
+          <div><dt>Pivots</dt><dd>Real Excel PivotTables (up to 6) on the device and patch tables, which you can filter and rearrange.</dd></div>
           <div><dt>Tables</dt><dd>Computers, Mobile Devices, Patch and Extension Attributes as filterable tables. Stale, unencrypted and out-of-date rows are highlighted. Every input file also gets a Raw sheet, unchanged.</dd></div>
         </dl>
         <p>Your files stay on your Mac. Fleet Sheets doesn't connect to your MDM, call an API or ask for credentials.</p>
@@ -172,10 +172,10 @@
         <dl class="spec-list">
           <div><dt>Jamf Pro</dt><dd>Advanced Computer and Mobile Device Search exports, inventory reports and patch reports, as CSV or .xlsx. Reads SIP, firewall and Gatekeeper when those columns are displayed.</dd></div>
           <div><dt>Kandji</dt><dd>Device Views CSV. No FileVault column in this export, so FileVault is skipped.</dd></div>
-          <div><dt>Microsoft Intune</dt><dd>All devices export (with inventory data) or the Graph Devices report. Encryption status is used for FileVault. Android rows count as mobile devices.</dd></div>
+          <div><dt>Microsoft Intune</dt><dd>All devices export (with inventory data) or the Graph Devices report. Encryption status is used for FileVault. Android rows count as mobile devices. Windows rows count as computers, so filter the export to macOS, iOS and iPadOS first.</dd></div>
           <div><dt>Addigy</dt><dd>Devices table export. The fullest security data: SIP, firewall, Gatekeeper, uptime, last reboot and battery cycles.</dd></div>
           <div><dt>Fleet</dt><dd>Hosts report (Export hosts, or the API). Macs, iPhones and iPads are kept. Windows and Linux hosts are left out and counted. No FileVault column.</dd></div>
-          <div><dt>Anything else</dt><dd>Any CSV or .xlsx with a device name and serial number column, including Mosyle exports. You pick the columns once, and Fleet Sheets remembers them for that layout.</dd></div>
+          <div><dt>Anything else</dt><dd>Any CSV or .xlsx with a device name and serial number column, including Mosyle exports. You pick the name, serial, macOS version and model columns once, and Fleet Sheets remembers them for that layout.</dd></div>
         </dl>
         <p class="docs-call">
           The app's help shows how to make each export.
@@ -188,7 +188,8 @@
         <ul class="content-list">
           <li>The report opens in Microsoft Excel or Google Sheets. Apple Numbers opens it but can't show the pivot tables.</li>
           <li>Needs macOS 13 or later, on an Intel or Apple silicon Mac.</li>
-          <li>Mosyle exports and Kandji Prism category exports aren't recognized on their own. Use them through column matching.</li>
+          <li>Mosyle exports and Kandji Prism category exports aren't recognized on their own. Column matching reads their name, serial, macOS version and model only.</li>
+          <li>Intune: Windows PCs are counted as computers, and their encryption status as FileVault. Filter the export to macOS, iOS and iPadOS first.</li>
           <li>FileVault is skipped for Kandji Device Views and Fleet, because those exports have no encryption column.</li>
           <li>Security, uptime and battery figures appear only when the export has those columns. Addigy has them all; Jamf Pro has SIP, firewall and Gatekeeper.</li>
           <li>Fleet reports keep Apple devices only.</li>
