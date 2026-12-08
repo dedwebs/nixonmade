@@ -71,26 +71,26 @@
 
       <section aria-labelledby="sources-heading">
         <h2 id="sources-heading">Exports it reads</h2>
-        <ul class="content-list">
-          <li>Jamf Pro: CSV or .xlsx</li>
-          <li>Kandji: Device Views CSV export</li>
-          <li>Microsoft Intune: the device list export from the portal, or the Graph Devices report</li>
-          <li>Addigy: the devices table export</li>
-          <li>Fleet: the Hosts page's Export hosts CSV, or the hosts report from the API. Keep the hostname, serial number, OS version and platform columns.</li>
-          <li>Any other CSV or .xlsx, by matching the columns in the app</li>
-        </ul>
-        <p>Fleet Sheets detects Jamf Pro, Kandji, Intune, Addigy, and Fleet exports on its own. Drop up to 20 files, even from different tools, to get one report (250 MB in all).</p>
+        <dl class="spec-list">
+          <div><dt>Jamf Pro</dt><dd>Advanced Computer / Mobile Device Search exports, inventory reports and patch reports (CSV or .xlsx). Tick the fields you want under Display. SIP, firewall and Gatekeeper are read when displayed.</dd></div>
+          <div><dt>Kandji</dt><dd>Devices › Export (Device Views CSV). FileVault isn't in this export.</dd></div>
+          <div><dt>Microsoft Intune</dt><dd>Devices › All devices › Export, with "Include all inventory data", or the Graph Devices report. Unzip the download first.</dd></div>
+          <div><dt>Addigy</dt><dd>Devices page › Export. Show the security columns in the column picker to get SIP, firewall, Gatekeeper, uptime and battery figures.</dd></div>
+          <div><dt>Fleet</dt><dd>Hosts › Export hosts, or the hosts report API. Keep the hostname, serial number, OS version and platform columns. Non-Apple hosts are left out.</dd></div>
+          <div><dt>Other CSV</dt><dd>Any CSV or .xlsx with a device name and serial number, such as a Mosyle export. Match the columns once; the match is reused for files with the same headings.</dd></div>
+        </dl>
+        <p>Drop up to 20 files, even from different tools, to get one report (100 MB per file, 250 MB in all).</p>
       </section>
 
       <section aria-labelledby="reads-heading">
         <h2 id="reads-heading">Limitations</h2>
         <ul class="content-list">
-          <li>Open the report in Microsoft Excel or Google Sheets. Apple Numbers can't show the pivot tables.</li>
-          <li>Needs macOS 13 or later.</li>
-          <li>Mosyle is not supported yet.</li>
-          <li>Kandji FileVault status is not in the Device Views export, so that figure is skipped for Kandji.</li>
-          <li>Fleet's hosts CSV has no FileVault column, so that figure is skipped for Fleet. Windows and Linux hosts are left out and counted on the Summary.</li>
-          <li>Other Kandji Prism or category exports are not supported. Other Intune reports are not supported.</li>
+          <li>The report opens in Microsoft Excel or Google Sheets. Apple Numbers opens it but can't show the pivot tables.</li>
+          <li>Needs macOS 13 or later, on an Intel or Apple silicon Mac.</li>
+          <li>Mosyle exports and Kandji Prism category exports aren't recognized on their own. Use them through column matching.</li>
+          <li>FileVault is skipped for Kandji Device Views and Fleet, because those exports have no encryption column.</li>
+          <li>Security, uptime and battery figures appear only when the export has those columns. Addigy has them all; Jamf Pro has SIP, firewall and Gatekeeper.</li>
+            <li>Up to 20 files per report, 100 MB each and 250 MB in all.</li>
         </ul>
       </section>
 
