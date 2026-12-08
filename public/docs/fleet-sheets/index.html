@@ -6,7 +6,7 @@
     <title>Fleet Sheets documentation — NixonMade</title>
     <meta
       name="description"
-      content="How to use Fleet Sheets: a Mac app that turns a device export into an Excel report. Jamf Pro, Kandji, Intune, Addigy, or another CSV. One organization per license."
+      content="How to use Fleet Sheets: a Mac app that turns a device export into an Excel report. Jamf Pro, Kandji, Intune, Addigy, Fleet, or another CSV. Version 1.2.0. One organization per license."
     />
     <link rel="canonical" href="https://nixonmade.com/docs/fleet-sheets/" />
     <meta property="og:title" content="Fleet Sheets documentation — NixonMade" />
@@ -45,7 +45,9 @@
         A Mac app that turns a device export into an Excel report with a
         summary, tables, charts, and pivot tables. You drag in a file you
         already exported. No API access and no credentials. One organization
-        per license. The report needs Microsoft Excel.
+        per license. The report opens in Microsoft Excel or Google Sheets.
+      </p>
+      <p>Current version: 1.2.0, released December 7, 2026. See <a href="/fleet-sheets/#new-heading">what's new</a>.
       </p>
       <p class="docs-call"><a href="/fleet-sheets/">Fleet Sheets product page</a></p>
 
@@ -62,7 +64,7 @@
         <h2 id="requirements-heading">Requirements</h2>
         <ul class="content-list">
           <li>macOS 13 or later, on an Intel or Apple silicon Mac</li>
-          <li>Microsoft Excel, to open the report</li>
+          <li>Microsoft Excel or Google Sheets, to open the report</li>
           <li>A device export you already have. Fleet Sheets does not connect to the MDM.</li>
         </ul>
       </section>
@@ -74,18 +76,20 @@
           <li>Kandji: Device Views CSV export</li>
           <li>Microsoft Intune: the device list export from the portal, or the Graph Devices report</li>
           <li>Addigy: the devices table export</li>
+          <li>Fleet: the Hosts page's Export hosts CSV, or the hosts report from the API. Keep the hostname, serial number, OS version and platform columns.</li>
           <li>Any other CSV or .xlsx, by matching the columns in the app</li>
         </ul>
-        <p>Fleet Sheets detects Jamf Pro, Kandji, Intune, and Addigy exports on its own.</p>
+        <p>Fleet Sheets detects Jamf Pro, Kandji, Intune, Addigy, and Fleet exports on its own. Drop up to 20 files, even from different tools, to get one report (250 MB in all).</p>
       </section>
 
       <section aria-labelledby="reads-heading">
         <h2 id="reads-heading">Limitations</h2>
         <ul class="content-list">
-          <li>Microsoft Excel is required to open the report.</li>
+          <li>Open the report in Microsoft Excel or Google Sheets. Apple Numbers can't show the pivot tables.</li>
           <li>Needs macOS 13 or later.</li>
           <li>Mosyle is not supported yet.</li>
           <li>Kandji FileVault status is not in the Device Views export, so that figure is skipped for Kandji.</li>
+          <li>Fleet's hosts CSV has no FileVault column, so that figure is skipped for Fleet. Windows and Linux hosts are left out and counted on the Summary.</li>
           <li>Other Kandji Prism or category exports are not supported. Other Intune reports are not supported.</li>
         </ul>
       </section>
@@ -109,7 +113,7 @@
         <h2 id="walkthrough-heading">Make a report</h2>
         <ol class="steps">
           <li>Export your devices from your device management tool as a CSV or Excel file. In the app, "How do I export my devices?" shows how for each tool.</li>
-          <li>Drop the file onto the Fleet Sheets window, or click Choose File.</li>
+          <li>Drop the file onto the Fleet Sheets window, or click Choose File. To combine exports, drop several, or click Add Files… on the next screen.</li>
           <li>Fleet Sheets shows what it found, such as "Jamf export · 70 devices", and notes anything the export is missing.</li>
           <li>
             If it doesn't recognize the file, it asks which columns are which.
@@ -117,7 +121,7 @@
             version and model are optional. Then click Continue.
           </li>
           <li>Click Create Report and choose where to save it.</li>
-          <li>Click Open in Excel, or Show in Finder.</li>
+          <li>Click Open in Excel or Show in Finder. For Google Sheets, click Open Google Drive, upload the report, and open it with Google Sheets.</li>
         </ol>
         <p>No export handy? Use "Try a sample" on the first screen. Samples are example data, not a real fleet.</p>
       </section>
@@ -127,6 +131,13 @@
         <p>
           A license covers one organization. There is no MSP or multi-client
           tier. A second organization needs its own purchase.
+        </p>
+        <p>
+          Fleet Sheets › Settings… (⌘,) sets what every report counts: days
+          without a check-in before a computer is stale (default 30), the
+          lowest macOS version that counts as current (default: newest in the
+          file), and the latest version of each patch title. Saved column
+          matches for other CSVs can be cleared there too.
         </p>
       </section>
 

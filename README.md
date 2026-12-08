@@ -110,7 +110,7 @@ Vars in `wrangler.jsonc` (not secrets). Empty link and price lists fail closed: 
 | `PRODUCT_FIELD_KIT_TITLE` | Title on the download page. |
 | `PRODUCT_SHIP_KIT_*` | Same shape. Put both the $49 kit and the $299 done-for-you ids here if both should deliver the same zip. |
 | `PRODUCT_FLEET_SHEETS_LIVE_LINKS` / `PRODUCT_FLEET_SHEETS_LIVE_PRICES` | Live Payment Link `plink_1UVcxz9YvevV3dxlEFkHsQlc` and price `price_1UVcxv9YvevV3dxllPPANBuz`. These are allowlist ids, not secrets. |
-| `PRODUCT_FLEET_SHEETS_KEY` | Private R2 object key `FleetSheets-v1.0.0-macOS.dmg`. SHA-256 `dedc5d0dbd8757a325290ae487ccd8f3da3ad66cbb9c7ebb54b45540dc17c41e`, 13225040 bytes. |
+| `PRODUCT_FLEET_SHEETS_KEY` | Private R2 object key `FleetSheets-v1.2.0-macOS.dmg` (1.2.0). SHA-256 `d552dcaccf96cfec661fdd4e89580ec4f8974d9dbae878a70b194d468212784e`, 18429529 bytes. |
 | `PRODUCT_FLEET_SHEETS_FILENAME` | Name the browser saves. `nixonmade-fleet-sheets.dmg`. |
 | `PRODUCT_FLEET_SHEETS_TITLE` | Title on the download page. Default `Fleet Sheets`. |
 | `PRODUCT_MERRY_LEDGER_*` | Merry Ledger, $7 live: Payment Link `plink_1Ufa1V9YvevV3dxl8uWkcjY7`, price `price_1Ufa1L9YvevV3dxlTONS9Qa6`. Private R2 object `products/merry-ledger.zip` (one offline HTML file plus a read-me), saved as `nixonmade-merry-ledger.zip`. No test-mode ids. |
@@ -124,7 +124,7 @@ Upload the objects when the files exist. Local `wrangler dev` uses a local bucke
 ```bash
 npx wrangler r2 object put nixonmade-downloads/products/field-kit.zip --file=./field-kit.zip --local
 npx wrangler r2 object put nixonmade-downloads/products/ship-kit.zip --file=./ship-kit.zip --local
-npx wrangler r2 object put nixonmade-downloads/FleetSheets-v1.0.0-macOS.dmg --file=./FleetSheets-v1.0.0-macOS.dmg --local
+npx wrangler r2 object put nixonmade-downloads/FleetSheets-v1.2.0-macOS.dmg --file=./FleetSheets-v1.2.0-macOS.dmg --local
 ```
 
 The object keys above are the defaults. If you change `PRODUCT_*_KEY`, upload to that key instead.
