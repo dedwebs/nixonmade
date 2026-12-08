@@ -6,7 +6,7 @@
     <title>Fleet Sheets — NixonMade</title>
     <meta
       name="description"
-      content="Fleet Sheets is a Mac app that turns a device export into an Excel report. Drag in a Jamf Pro, Kandji, Intune, Addigy, or other CSV export. Needs macOS 13 or later and Microsoft Excel."
+      content="Fleet Sheets is a Mac app that turns a device export into an Excel report. Drag in a Jamf Pro, Kandji, Intune, Addigy, Fleet, or other CSV export. Version 1.2.0. Needs macOS 13 or later, and Microsoft Excel or Google Sheets."
     />
     <link rel="canonical" href="https://nixonmade.com/fleet-sheets/" />
     <meta property="og:title" content="Fleet Sheets — NixonMade" />
@@ -61,16 +61,17 @@
           <p class="who">For Mac and MDM admins reporting on one organization.</p>
           <div class="buy-cluster">
             <p class="price-row">
-              <span class="price-note">One organization. Needs macOS 13 or later and Microsoft Excel.</span>
+              <span class="price-note">One organization. Needs macOS 13 or later, and Excel or Google Sheets.</span>
             </p>
             <div class="actions">
               <a class="btn" data-checkout data-payment-link="plink_1UVcxz9YvevV3dxlEFkHsQlc" data-checkout-url="https://buy.stripe.com/aFabIVchb29k47r9FneQM02" aria-disabled="true">Get Fleet Sheets — $29</a>
             </div>
           </div>
           <ul class="fact-row">
+            <li>Version 1.2.0</li>
             <li>Intel and Apple silicon</li>
             <li>macOS 13 or later</li>
-            <li>Needs Microsoft Excel</li>
+            <li>Excel or Google Sheets</li>
           </ul>
         </div>
         <figure class="hero-shot">
@@ -109,24 +110,36 @@
       </section>
 
       <section aria-labelledby="highlights-heading">
-        <h2 id="highlights-heading">What you get</h2>
-        <ul class="feature-grid">
-          <li>
-            <h3>It recognizes your export</h3>
-            <p>Fleet Sheets detects exports from Jamf Pro, Kandji, Microsoft Intune, and Addigy on its own.</p>
-          </li>
-          <li>
-            <h3>Any other spreadsheet works too</h3>
-            <p>If it doesn't recognize a CSV, it asks which columns hold the computer name and serial number, plus optional macOS version and model.</p>
-          </li>
-          <li>
-            <h3>A finished Excel report</h3>
-            <p>A summary sheet, formatted tables, a computers-by-OS chart, and Excel pivot tables you can filter. If a column is missing, that figure is left out.</p>
-          </li>
-          <li>
-            <h3>Your files stay on your Mac</h3>
-            <p>Fleet Sheets does not connect to your MDM, does not call an API, and does not ask for credentials.</p>
-          </li>
+        <h2 id="highlights-heading">What's in the report</h2>
+        <p>One Excel workbook. A sheet is added only when your export has the columns it needs. Anything skipped is listed on the Summary, with the reason.</p>
+        <dl class="spec-list">
+          <div><dt>Summary</dt><dd>Computers, mobile devices, % FileVault encrypted, % on the current macOS, % checked in within 30 days (you can change the number of days), patch compliance, computers needing attention, unmanaged computers, unsupervised mobile devices, duplicate serials, and the security figures below.</dd></div>
+          <div><dt>Needs Attention</dt><dd>One row per computer with every problem spelled out (stale, not encrypted, behind on macOS, behind on patches, SIP, firewall or Gatekeeper off, duplicate serial), worst first.</dd></div>
+          <div><dt>Security Settings</dt><dd>SIP, firewall and Gatekeeper status. Also on the Summary: computers 2+ major macOS releases behind, not restarted in 30+ days, batteries at 1000+ cycles, and Intel vs Apple silicon.</dd></div>
+          <div><dt>Compliance</dt><dd>% encrypted, % on current macOS and % checked in, by department and by building, with charts.</dd></div>
+          <div><dt>Breakdowns</dt><dd>Computers by OS, by major version and by model. FileVault status, check-in age, Apple silicon vs Intel. Mobile devices by OS, major version and model. Each has a chart.</dd></div>
+          <div><dt>Patches</dt><dd>Patch status, Patch by Title ranked by % behind, and the computers behind on the most titles.</dd></div>
+          <div><dt>Pivots</dt><dd>Real Excel PivotTables (up to 6) on the device and patch tables, which you can filter and rearrange.</dd></div>
+          <div><dt>Tables</dt><dd>Computers, Mobile Devices, Patch and Extension Attributes as filterable tables. Stale, unencrypted and out-of-date rows are highlighted. Every input file also gets a Raw sheet, unchanged.</dd></div>
+        </dl>
+        <p>Your files stay on your Mac. Fleet Sheets doesn't connect to your MDM, call an API or ask for credentials.</p>
+      </section>
+
+      <section aria-labelledby="new-heading">
+        <h2 id="new-heading">New in version 1.2.0</h2>
+        <p>Released December 7, 2026.</p>
+        <ul class="content-list">
+          <li>Reads Fleet (fleetdm) hosts reports. Macs become computers, and iPhones and iPads become mobile devices. Windows and Linux hosts are left out and counted on the Summary.</li>
+          <li>Several exports in one report: drop up to 20 files, even from different tools (250 MB in all).</li>
+          <li>Needs Attention sheet: every computer with a problem and what to fix, worst first.</li>
+          <li>Security figures, when the export has the column: System Integrity Protection, firewall, Gatekeeper, 2+ major macOS releases behind, not restarted in 30+ days, batteries at 1000+ cycles, and Intel vs Apple silicon.</li>
+          <li>Compliance by Department and by Building, macOS by major version, Patch by Title ranked by % behind, and Most Behind on Patches.</li>
+          <li>New Summary figures: computers needing attention, unmanaged computers, unsupervised mobile devices, and duplicate serials. Duplicates are listed and flagged, never dropped from the counts.</li>
+          <li>Check-in Age has a Never / unknown row, so its rows add up to the total.</li>
+          <li>Settings (⌘,): days before a computer counts as stale, the current macOS version, and the latest version of each patch title.</li>
+          <li>Column matches for other CSVs are remembered and reused for files with the same headings.</li>
+          <li>Opens in Google Sheets as well as Excel. "Open Google Drive" takes you to Drive to upload the report. The app itself still makes no network connections.</li>
+          <li>Fix: a Jamf Pro export with an "Apple silicon" column is no longer mistaken for a Kandji export.</li>
         </ul>
       </section>
 
@@ -155,13 +168,15 @@
 
       <section aria-labelledby="sources-heading">
         <h2 id="sources-heading">Exports it reads</h2>
-        <ul class="content-list">
-          <li>Jamf Pro: CSV or .xlsx</li>
-          <li>Kandji: Device Views CSV export</li>
-          <li>Microsoft Intune: the device list export from the portal, or the Graph Devices report</li>
-          <li>Addigy: the devices table export</li>
-          <li>Any other CSV or .xlsx, by matching the columns</li>
-        </ul>
+        <p>These are recognized on their own. Drop up to 20 files, even from different tools, and get one report.</p>
+        <dl class="spec-list">
+          <div><dt>Jamf Pro</dt><dd>Advanced Computer and Mobile Device Search exports, inventory reports and patch reports, as CSV or .xlsx. Reads SIP, firewall and Gatekeeper when those columns are displayed.</dd></div>
+          <div><dt>Kandji</dt><dd>Device Views CSV. No FileVault column in this export, so FileVault is skipped.</dd></div>
+          <div><dt>Microsoft Intune</dt><dd>All devices export (with inventory data) or the Graph Devices report. Encryption status is used for FileVault. Android rows count as mobile devices. Windows rows count as computers, so filter the export to macOS, iOS and iPadOS first.</dd></div>
+          <div><dt>Addigy</dt><dd>Devices table export. The fullest security data: SIP, firewall, Gatekeeper, uptime, last reboot and battery cycles.</dd></div>
+          <div><dt>Fleet</dt><dd>Hosts report (Export hosts, or the API). Macs, iPhones and iPads are kept. Windows and Linux hosts are left out and counted. No FileVault column.</dd></div>
+          <div><dt>Anything else</dt><dd>Any CSV or .xlsx with a device name and serial number column, including Mosyle exports. You pick the name, serial, macOS version and model columns once, and Fleet Sheets remembers them for that layout.</dd></div>
+        </dl>
         <p class="docs-call">
           The app's help shows how to make each export.
           <a href="/docs/fleet-sheets/">Fleet Sheets documentation</a>
@@ -171,11 +186,14 @@
       <section aria-labelledby="reads-heading">
         <h2 id="reads-heading">Limitations</h2>
         <ul class="content-list">
-          <li>Microsoft Excel is required to open the report.</li>
-          <li>Needs macOS 13 or later. Runs on Intel and Apple silicon Macs.</li>
-          <li>Mosyle is not supported yet.</li>
-          <li>Kandji FileVault status is not in the Device Views export, so that figure is skipped for Kandji.</li>
-          <li>Other Kandji Prism or category exports are not supported. Other Intune reports are not supported.</li>
+          <li>The report opens in Microsoft Excel or Google Sheets. Apple Numbers opens it but can't show the pivot tables.</li>
+          <li>Needs macOS 13 or later, on an Intel or Apple silicon Mac.</li>
+          <li>Mosyle exports and Kandji Prism category exports aren't recognized on their own. Column matching reads their name, serial, macOS version and model only.</li>
+          <li>Intune: Windows PCs are counted as computers, and their encryption status as FileVault. Filter the export to macOS, iOS and iPadOS first.</li>
+          <li>FileVault is skipped for Kandji Device Views and Fleet, because those exports have no encryption column.</li>
+          <li>Security, uptime and battery figures appear only when the export has those columns. Addigy has them all; Jamf Pro has SIP, firewall and Gatekeeper.</li>
+          <li>Fleet reports keep Apple devices only.</li>
+          <li>Up to 20 files per report, 100 MB each and 250 MB in all.</li>
         </ul>
       </section>
 
@@ -218,7 +236,7 @@
 
       <section class="closing" aria-labelledby="buy-again-heading">
         <h2 id="buy-again-heading">Your next report is one drag away.</h2>
-        <p>$29, one organization. Needs macOS 13 or later and Microsoft Excel.</p>
+        <p>$29, one organization. Needs macOS 13 or later, and Excel or Google Sheets.</p>
         <div class="actions">
           <a class="btn" data-checkout data-payment-link="plink_1UVcxz9YvevV3dxlEFkHsQlc" data-checkout-url="https://buy.stripe.com/aFabIVchb29k47r9FneQM02" aria-disabled="true">Get Fleet Sheets — $29</a>
         </div>
@@ -226,7 +244,7 @@
 
       <p class="fine">
         NixonMade is not affiliated with, endorsed by, or sponsored by Jamf,
-        Kandji, Microsoft, Addigy, Mosyle, or Apple.
+        Kandji, Microsoft, Addigy, Fleet Device Management, Mosyle, Google, or Apple.
       </p>
     </main>
     <footer class="site-footer">

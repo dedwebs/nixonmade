@@ -71,12 +71,12 @@
     "PRODUCT_FLEET_SHEETS_TEST_PRICES": "price_1UVfCg9YvevV3dxlnfp5voyQ",
     // Fleet Sheets is the only product on sale. Field Kit and Ship Kit live
     // lists stay empty, so a live session for those products fails closed.
-    // R2 object FleetSheets-v1.1.0-macOS.dmg
-    // sha256 dedc5d0dbd8757a325290ae487ccd8f3da3ad66cbb9c7ebb54b45540dc17c41e
-    // 13225040 bytes
+    // R2 object FleetSheets-v1.2.0-macOS.dmg (Fleet Sheets 1.2.0 build 2, notarized)
+    // sha256 d552dcaccf96cfec661fdd4e89580ec4f8974d9dbae878a70b194d468212784e
+    // 18429529 bytes
     "PRODUCT_FLEET_SHEETS_LIVE_LINKS": "plink_1UVcxz9YvevV3dxlEFkHsQlc",
     "PRODUCT_FLEET_SHEETS_LIVE_PRICES": "price_1UVcxv9YvevV3dxllPPANBuz",
-    "PRODUCT_FLEET_SHEETS_KEY": "FleetSheets-v1.1.0-macOS.dmg",
+    "PRODUCT_FLEET_SHEETS_KEY": "FleetSheets-v1.2.0-macOS.dmg",
     "PRODUCT_FLEET_SHEETS_FILENAME": "nixonmade-fleet-sheets.dmg",
     "PRODUCT_FLEET_SHEETS_TITLE": "Fleet Sheets",
     // Toolwarden is not on sale. Empty id lists match no checkout session, so
