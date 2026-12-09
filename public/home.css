@@ -513,7 +513,7 @@ a.entry:hover .name {
 
 .cta:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
 }
 
 /* How these get made */
