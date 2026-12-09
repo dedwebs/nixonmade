@@ -106,6 +106,9 @@ main:focus {
   gap: 16px;
   min-height: 52px;
   flex-wrap: wrap;
+  /* Keep the links above the wordmark, whose tight line box reaches up here. */
+  position: relative;
+  z-index: 1;
 }
 
 .home {
@@ -141,6 +144,8 @@ main:focus {
   font-size: 15.3cqi;
   margin-left: -0.04em;
   white-space: nowrap;
+  /* Decoration only: never catch clicks meant for the header or strip. */
+  pointer-events: none;
 }
 
 /* Strips: four columns of small two-line labels under a hairline */
