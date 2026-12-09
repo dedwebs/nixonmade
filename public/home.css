@@ -580,3 +580,129 @@ a.entry:hover .name {
     transition: none !important;
   }
 }
+
+/* Motion (Dec 2026). Each piece says something about the work:
+   the wordmark is set letter by letter, like type made to order;
+   rules draw in and sections settle as you reach them, like a page being built.
+   All of it is off for prefers-reduced-motion, and nothing waits on a script:
+   without scroll-driven animation support the page is simply static. */
+.ch {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ch {
+    animation: set-in 0.9s cubic-bezier(0.2, 0.9, 0.1, 1) backwards;
+    transition: font-weight 0.35s ease-out;
+  }
+  .ch:nth-child(2) { animation-delay: 0.05s; }
+  .ch:nth-child(3) { animation-delay: 0.1s; }
+  .ch:nth-child(4) { animation-delay: 0.15s; }
+  .ch:nth-child(5) { animation-delay: 0.2s; }
+  .ch:nth-child(6) { animation-delay: 0.25s; }
+  .ch:nth-child(7) { animation-delay: 0.3s; }
+  .ch:nth-child(8) { animation-delay: 0.35s; }
+  .ch:nth-child(9) { animation-delay: 0.4s; }
+
+  @keyframes set-in {
+    from {
+      transform: translateY(0.28em);
+      opacity: 0;
+      font-weight: 300;
+    }
+  }
+
+  .strip-lead .cell {
+    animation: settle 0.8s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .strip-lead .cell:nth-child(2) { animation-delay: 0.62s; }
+  .strip-lead .cell:nth-child(3) { animation-delay: 0.69s; }
+  .strip-lead .cell:nth-child(4) { animation-delay: 0.76s; }
+
+  @keyframes settle {
+    from {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rule {
+    from { background-size: 0% 1px; }
+    to { background-size: 100% 1px; }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(28px);
+      opacity: 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Hairlines draw left to right as they come into view. */
+    .strip,
+    .label,
+    .ticks li,
+    .shelf li {
+      border-top-color: transparent;
+      background: linear-gradient(var(--rule), var(--rule)) no-repeat 0 0 / 100% 1px;
+      animation: rule linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+
+    .strip-lead {
+      animation-range: entry 0% entry 60%;
+    }
+
+    /* Sections settle into place. */
+    .strip:not(.strip-lead) .cell,
+    .offer > li > .big,
+    .offer > li > .ticks,
+    .grid > li,
+    .closing h2,
+    .closing p,
+    .closing .cta {
+      animation: rise cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .strip:not(.strip-lead) .cell:nth-child(2),
+    .grid > li:nth-child(2) {
+      animation-range: entry 8% entry 78%;
+    }
+
+    .strip:not(.strip-lead) .cell:nth-child(3),
+    .grid > li:nth-child(3) {
+      animation-range: entry 16% entry 86%;
+    }
+
+    .strip:not(.strip-lead) .cell:nth-child(4) {
+      animation-range: entry 24% entry 94%;
+    }
+
+    /* Screenshots drift a little inside their panels as you scroll past. */
+    .panel picture {
+      display: block;
+      width: 100%;
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    .panel-phone picture {
+      animation-name: drift-phone;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(6%); }
+      to { transform: translateY(-6%); }
+    }
+
+    @keyframes drift-phone {
+      from { transform: translateY(14%); }
+      to { transform: translateY(0); }
+    }
+  }
+}
