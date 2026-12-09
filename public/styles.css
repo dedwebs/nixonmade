@@ -2314,4 +2314,10 @@ a[aria-disabled="true"]:hover,
   .pin {
     border-color: var(--bg);
   }
+
+  /* Pin numbers sit on the lighter dark-mode accent: dark text reads, white doesn't. */
+  .pin,
+  .pin-notes li::before {
+    color: var(--bg);
+  }
 }
