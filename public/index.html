@@ -21,7 +21,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -29,13 +29,10 @@
     <link rel="stylesheet" href="/home.css" />
   </head>
   <body>
-    <div class="wrap" id="page">
-      <a class="skip" href="#content">Skip to content</a>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="page">
       <header class="top">
-        <a class="brand" href="/">
-          <img src="/brand/nm-mark.svg" alt="" width="28" height="28" />
-          <span>NixonMade</span>
-        </a>
+        <a class="home" href="/">NixonMade</a>
         <nav aria-label="Primary">
           <a href="/fleet-sheets/">Fleet Sheets</a>
           <a href="/toolwarden/">Toolwarden</a>
@@ -45,220 +42,120 @@
       </header>
 
       <main id="content" tabindex="-1">
-        <section class="intro" aria-labelledby="intro-heading">
-          <h1 id="intro-heading">Mac admin tools that skip the busywork.</h1>
-          <p>
-            I manage Macs for a living. These are the tools I wanted on my own
-            desk: they finish the tedious part of the job, show you exactly what
-            they will touch, and wait for your OK.
-          </p>
-          <div class="row">
-            <a class="btn solid" data-checkout data-payment-link="plink_1UVcxz9YvevV3dxlEFkHsQlc" data-checkout-url="https://buy.stripe.com/aFabIVchb29k47r9FneQM02" aria-disabled="true">Get Fleet Sheets <span class="mono">$29</span></a>
-            <a class="btn" href="/stickler/">Stickler <span class="mono">free</span></a>
+        <h1 class="mark"><span aria-hidden="true">NIXONMADE</span><span class="visually-hidden">NixonMade: Mac admin tools that skip the busywork</span></h1>
+
+        <section class="strip" aria-label="About">
+          <div class="cell">
+            <p><b>Mac admin tools</b>Built by a working Jamf admin</p>
           </div>
-          <p class="meta"><span class="dot" aria-hidden="true"></span>6 tools · 2 shipping · 1 in beta. Built by a working Jamf admin.</p>
+          <div class="cell">
+            <p><b>Skip the busywork</b>Each one finishes a job I kept doing by hand, shows what it will touch, and waits for your OK.</p>
+          </div>
+          <div class="cell">
+            <dl class="tally">
+              <dt>Shipping</dt><dd>(2)</dd>
+              <dt>Open beta</dt><dd>(1)</dd>
+              <dt>Coming soon</dt><dd>(3)</dd>
+            </dl>
+          </div>
+          <div class="cell cell-end">
+            <a class="go" data-checkout data-payment-link="plink_1UVcxz9YvevV3dxlEFkHsQlc" data-checkout-url="https://buy.stripe.com/aFabIVchb29k47r9FneQM02" aria-disabled="true">Get Fleet Sheets — $29</a>
+            <a class="go" href="/stickler/download">Download Stickler, free</a>
+          </div>
         </section>
 
-        <section class="tools" aria-labelledby="tools-heading">
-          <h2 id="tools-heading">Tools</h2>
-          <p class="sub">For Mac admins, for developers, and one for after work. Pick a tool for details.</p>
-          <div class="pills" role="group" aria-label="Filter the tools" hidden>
-            <button type="button" aria-pressed="true" data-filter="all">All <span class="n">6</span></button>
-            <button type="button" aria-pressed="false" data-filter="admin">For Mac admins <span class="n">3</span></button>
-            <button type="button" aria-pressed="false" data-filter="dev">For developers <span class="n">2</span></button>
-            <button type="button" aria-pressed="false" data-filter="after">After work <span class="n">1</span></button>
-            <button type="button" aria-pressed="false" data-filter="ship">Shipping now <span class="n">2</span></button>
-          </div>
-
-          <div class="layout">
-            <div class="wall" id="wall">
-              <a class="tile" href="/fleet-sheets/" data-tool="fleet-sheets" data-tags="admin ship">
-                <span class="art">
+        <section class="index" aria-labelledby="index-heading">
+          <h2 id="index-heading" class="visually-hidden">Tools</h2>
+          <ol class="grid">
+            <li>
+              <a class="entry" href="/fleet-sheets/">
+                <span class="label"><span class="name">Fleet Sheets</span><span class="kind">Mac app · $29</span><span class="no" aria-hidden="true">06</span></span>
+                <span class="panel">
                   <picture>
-                    <source type="image/webp" srcset="/img/fleet-sheets/app/summary-580.webp 580w, /img/fleet-sheets/app/summary-1160.webp 1160w" sizes="(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw" />
+                    <source type="image/webp" srcset="/img/fleet-sheets/app/summary-580.webp 580w, /img/fleet-sheets/app/summary-1160.webp 1160w" sizes="(min-width: 960px) 24vw, (min-width: 560px) 36vw, 70vw" />
                     <img src="/img/fleet-sheets/app/summary-580.png" width="580" height="492" alt="" decoding="async" />
                   </picture>
                 </span>
-                <span class="cap"><span class="chip name">Fleet Sheets</span><span class="chip live">$29 · Available</span></span>
-                <span class="visually-hidden">Fleet Sheets, $29, available</span>
               </a>
-
-              <div class="tile note" data-tags="all">
-                <b>Rule 1</b>
-                <h3>It starts as a real chore</h3>
-                <p>Every tool begins as a job I kept doing by hand in Jamf Pro or a spreadsheet. If I don't need it at work, it doesn't get built.</p>
-              </div>
-
-              <a class="tile" href="/stickler/" data-tool="stickler" data-tags="admin ship">
-                <span class="art">
+              <p class="note">Device export in, Excel report out. Jamf Pro, Kandji, Intune or Addigy. macOS 13+.</p>
+            </li>
+            <li>
+              <a class="entry" href="/stickler/">
+                <span class="label"><span class="name">Stickler</span><span class="kind">Mac app · Free · v2.0.0</span><span class="no" aria-hidden="true">05</span></span>
+                <span class="panel">
                   <picture>
                     <source type="image/webp" srcset="/img/stickler/welcome.webp" />
                     <img src="/img/stickler/welcome.png" width="900" height="588" alt="" decoding="async" />
                   </picture>
                 </span>
-                <span class="cap"><span class="chip name">Stickler</span><span class="chip live">Free · v2.0.0</span></span>
-                <span class="visually-hidden">Stickler, free, version 2.0.0</span>
               </a>
-
-              <a class="tile" href="/toolwarden/" data-tool="toolwarden" data-tags="admin">
-                <span class="art">
+              <p class="note">Bootable macOS USB installers, checked. macOS 14+. <a class="btn btn-secondary" href="/stickler/support/donate">Donate</a></p>
+            </li>
+            <li>
+              <a class="entry" href="/toolwarden/">
+                <span class="label"><span class="name">Toolwarden</span><span class="kind">Mac app and CLI · Coming soon</span><span class="no" aria-hidden="true">04</span></span>
+                <span class="panel">
                   <picture>
-                    <source type="image/webp" srcset="/img/toolwarden/devices-580.webp 580w, /img/toolwarden/devices-1160.webp 1160w" sizes="(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw" />
-                    <img src="/img/toolwarden/devices-580.png" width="580" height="372" alt="" loading="lazy" decoding="async" />
+                    <source type="image/webp" srcset="/img/toolwarden/devices-580.webp 580w, /img/toolwarden/devices-1160.webp 1160w" sizes="(min-width: 960px) 24vw, (min-width: 560px) 36vw, 70vw" />
+                    <img src="/img/toolwarden/devices-580.png" width="580" height="372" alt="" decoding="async" />
                   </picture>
                 </span>
-                <span class="cap"><span class="chip name">Toolwarden</span><span class="chip">Coming soon</span></span>
-                <span class="visually-hidden">Toolwarden, coming soon</span>
               </a>
-
-              <div class="tile note" id="how" data-tags="all">
-                <b>How these get made</b>
-                <h3>I'm Joe Nixon, a Jamf admin and iOS developer.</h3>
-                <p>I run a small team of AI coding agents in Claude Code (engineers, QA, security and release), and I decide what gets built and what ships.</p>
-              </div>
-
-              <a class="tile" href="/vault-atlas/" data-tool="vault-atlas" data-tags="after">
-                <span class="art art-phone">
+              <p class="note">Daily Jamf Pro jobs in one window, plus a CLI. Practice mode runs on fake data. macOS 14.4+.</p>
+            </li>
+            <li>
+              <a class="entry" href="/vault-atlas/">
+                <span class="label"><span class="name">Vault Atlas</span><span class="kind">iPhone app · Open beta</span><span class="no" aria-hidden="true">03</span></span>
+                <span class="panel panel-phone">
                   <picture>
-                    <source type="image/webp" srcset="/vault-atlas/img/01-home-390.webp 390w, /vault-atlas/img/01-home-780.webp 780w" sizes="(min-width: 1100px) 14vw, 50vw" />
+                    <source type="image/webp" srcset="/vault-atlas/img/01-home-390.webp 390w, /vault-atlas/img/01-home-780.webp 780w" sizes="(min-width: 960px) 9vw, 30vw" />
                     <img src="/vault-atlas/img/01-home-390.jpg" width="390" height="844" alt="" loading="lazy" decoding="async" />
                   </picture>
                 </span>
-                <span class="cap"><span class="chip name">Vault Atlas</span><span class="chip">Open beta</span></span>
-                <span class="visually-hidden">Vault Atlas, open beta</span>
               </a>
-
-              <div class="tile note" data-tags="all">
-                <b>Rule 2</b>
-                <h3>Every change is checked</h3>
-                <p>Each change is its own pull request. It has to build, pass the tests, and clear a QA and security review before it merges.</p>
-              </div>
-
-              <a class="tile" href="/relnotes/" data-tool="relnotes" data-tags="dev">
-                <span class="art art-mark art-paper"><img src="/img/marks/relnotes.svg" width="128" height="128" alt="" loading="lazy" /></span>
-                <span class="cap"><span class="chip name">relnotes</span><span class="chip">Coming soon</span></span>
-                <span class="visually-hidden">relnotes, coming soon</span>
+              <p class="note">An unofficial Fallout 76 companion, for after work.</p>
+            </li>
+            <li>
+              <a class="entry" href="/relnotes/">
+                <span class="label"><span class="name">relnotes</span><span class="kind">GitHub app · Coming soon</span><span class="no" aria-hidden="true">02</span></span>
+                <span class="panel panel-mark"><img src="/img/marks/relnotes.svg" width="128" height="128" alt="" loading="lazy" /></span>
               </a>
-
-              <button class="tile" type="button" data-tool="stencil-forge" data-tags="dev" aria-label="Stencil Forge, coming soon">
-                <span class="art art-mark art-ink"><img src="/img/marks/stencil-forge.svg" width="128" height="128" alt="" loading="lazy" /></span>
-                <span class="cap"><span class="chip name">Stencil Forge</span><span class="chip">Coming soon</span></span>
-              </button>
-
-              <div class="tile note" data-tags="all">
-                <b>Rule 3</b>
-                <h3>Safe to try</h3>
-                <p>Tools read before they write and ask before they change anything. Toolwarden has a practice mode with fake data, so you can try every button safely.</p>
+              <p class="note">Release notes written from merged pull requests.</p>
+            </li>
+            <li>
+              <div class="entry">
+                <span class="label"><span class="name">Stencil Forge</span><span class="kind">Desktop app · Coming soon</span><span class="no" aria-hidden="true">01</span></span>
+                <span class="panel panel-mark"><img src="/img/marks/stencil-forge.svg" width="128" height="128" alt="" loading="lazy" /></span>
               </div>
-            </div>
+              <p class="note">Color-separated stencil layers for Glowforge and Cricut.</p>
+            </li>
+          </ol>
+        </section>
 
-            <aside class="board" aria-labelledby="board-heading">
-              <div class="board-hd"><h2 id="board-heading">Status board</h2><span class="mono">Dec 2026</span></div>
-              <ul>
-                <li>
-                  <a href="/fleet-sheets/"><img src="/img/fleet-sheets/app/icon-176.png" width="30" height="30" alt="" /><span>Fleet Sheets<small>macOS 13+</small></span><span class="st on">$29</span></a>
-                </li>
-                <li>
-                  <a href="/stickler/"><img src="/stickler/stickler-icon.svg" width="30" height="30" alt="" /><span>Stickler<small>macOS 14+ · free</small></span><span class="st on">v2.0.0</span></a>
-                </li>
-                <li>
-                  <a href="/toolwarden/"><img src="/img/toolwarden/icon-176.png" width="30" height="30" alt="" /><span>Toolwarden<small>macOS 14.4+</small></span><span class="st">Soon</span></a>
-                </li>
-                <li>
-                  <a href="/relnotes/"><img src="/img/marks/relnotes.svg" width="30" height="30" alt="" /><span>relnotes<small>GitHub</small></span><span class="st">Soon</span></a>
-                </li>
-                <li>
-                  <span class="row-static"><img src="/img/marks/stencil-forge.svg" width="30" height="30" alt="" /><span>Stencil Forge<small>Desktop</small></span><span class="st">Soon</span></span>
-                </li>
-                <li>
-                  <a href="/vault-atlas/"><img src="/vault-atlas/img/icon-64.png" srcset="/vault-atlas/img/icon-128.png 2x" width="30" height="30" alt="" /><span>Vault Atlas<small>iOS</small></span><span class="st">Beta</span></a>
-                </li>
-              </ul>
-              <div class="board-ft">
-                <a class="btn" href="/stickler/download">Download Stickler</a>
-                <a class="btn btn-secondary" href="/stickler/support/donate">Donate</a>
-              </div>
-            </aside>
+        <section class="strip strip-how" aria-labelledby="how-heading">
+          <div class="cell">
+            <h2 id="how-heading"><b>How these get made</b></h2>
+            <p>I'm Joe Nixon, a Jamf admin and iOS developer. I run a small team of AI coding agents in Claude Code (engineers, QA, security and release), and I decide what gets built and what ships.</p>
+          </div>
+          <div class="cell">
+            <p><b>It starts as a real chore</b>Every tool begins as a job I kept doing by hand in Jamf Pro or a spreadsheet. If I don't need it at work, it doesn't get built.</p>
+          </div>
+          <div class="cell">
+            <p><b>Every change is checked</b>Each change is its own pull request. It has to build, pass the tests, and clear a QA and security review before it merges.</p>
+          </div>
+          <div class="cell">
+            <p><b>Safe to try</b>Tools read before they write and ask before they change anything. Toolwarden has a practice mode with fake data.</p>
           </div>
         </section>
       </main>
 
-      <footer class="foot">
-        <span>© 2026 NixonMade · Joe Nixon</span>
-        <nav aria-label="Footer">
-          <a href="/docs/">Docs</a>
-          <a href="/terms/">Terms</a>
-          <a href="/refunds/">Refunds</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="mailto:hello@nixonmade.com">hello@nixonmade.com</a>
-          <a href="https://nixoreno.com" rel="noopener noreferrer">nixoreno.com</a>
-          <a href="https://github.com/dedwebs" rel="noopener noreferrer">GitHub</a>
-        </nav>
+      <footer class="strip foot">
+        <div class="cell"><p><b>NixonMade</b>© 2026 Joe Nixon</p></div>
+        <div class="cell"><p><a href="/docs/">Docs</a><br /><a href="/refunds/">Fleet Sheets refund policy</a></p></div>
+        <div class="cell"><p><a href="/terms/">Terms</a><br /><a href="/privacy/">Privacy</a></p></div>
+        <div class="cell cell-end"><p><a href="mailto:hello@nixonmade.com">hello@nixonmade.com</a><br /><a href="https://nixoreno.com" rel="noopener noreferrer">nixoreno.com</a> · <a href="https://github.com/dedwebs" rel="noopener noreferrer">GitHub</a></p></div>
       </footer>
     </div>
-
-    <!-- Details for each tool. home.js copies one into the sheet; without JS the tiles are plain links. -->
-    <template id="d-fleet-sheets">
-      <picture class="hero">
-        <source type="image/webp" srcset="/img/fleet-sheets/summary-960.webp 960w, /img/fleet-sheets/summary-1440.webp 1440w" sizes="520px" />
-        <img src="/img/fleet-sheets/summary-960.png" width="960" height="350" alt="Sample data. The Fleet Sheets summary sheet, with example KPIs for computers, mobile devices, FileVault, OS version, check-in and patch compliance. Not a customer fleet." decoding="async" />
-      </picture>
-      <h3 id="sheet-title">Fleet Sheets</h3>
-      <p class="lead">Drop in a CSV from Jamf Pro, Kandji, Intune or Addigy and get an Excel workbook with a summary, charts and pivot tables you can send upstairs. No API keys, no MDM login.</p>
-      <dl class="specs"><dt>Runs on</dt><dd>macOS 13+ and Microsoft Excel</dd><dt>Price</dt><dd>$29 for one organization</dd><dt>Status</dt><dd>Available</dd></dl>
-      <div class="row">
-        <a class="btn solid" data-checkout data-payment-link="plink_1UVcxz9YvevV3dxlEFkHsQlc" data-checkout-url="https://buy.stripe.com/aFabIVchb29k47r9FneQM02" aria-disabled="true">Get Fleet Sheets — $29</a>
-        <a class="btn" href="/fleet-sheets/">See the whole workbook</a>
-      </div>
-      <p class="fine"><a href="/refunds/">Fleet Sheets refund policy</a></p>
-    </template>
-    <template id="d-stickler">
-      <picture class="hero"><source type="image/webp" srcset="/img/stickler/drive.webp" /><img src="/img/stickler/drive.png" width="900" height="588" alt="Stickler's drive step: pick the USB drive to turn into a macOS installer." decoding="async" /></picture>
-      <h3 id="sheet-title">Stickler</h3>
-      <p class="lead">Makes bootable macOS USB installers, and checks them. Pick a Mac, an installer and a drive. No account, no tracking.</p>
-      <dl class="specs"><dt>Runs on</dt><dd>macOS 14+</dd><dt>Price</dt><dd>Free (donations welcome)</dd><dt>Version</dt><dd>2.0.0</dd></dl>
-      <div class="row"><a class="btn solid" href="/stickler/download">Download Stickler</a><a class="btn" href="/stickler/">More about Stickler</a></div>
-    </template>
-    <template id="d-toolwarden">
-      <picture class="hero"><source type="image/webp" srcset="/img/toolwarden/privacy-580.webp 580w, /img/toolwarden/privacy-1160.webp 1160w" sizes="520px" /><img src="/img/toolwarden/privacy-580.png" width="580" height="372" alt="Toolwarden's privacy profile screen." decoding="async" /></picture>
-      <h3 id="sheet-title">Toolwarden</h3>
-      <p class="lead">The daily Jamf Pro jobs in one window, plus a CLI. Practice mode runs every button on fake data, so you can try it safely.</p>
-      <dl class="specs"><dt>Runs on</dt><dd>macOS 14.4+ (app and CLI)</dd><dt>Price</dt><dd>TBA</dd><dt>Status</dt><dd>Coming soon</dd></dl>
-      <div class="row"><a class="btn solid" href="/toolwarden/">Details</a></div>
-    </template>
-    <template id="d-relnotes">
-      <h3 id="sheet-title">relnotes</h3>
-      <p class="lead">Release notes written from merged pull requests.</p>
-      <dl class="specs"><dt>Runs on</dt><dd>GitHub</dd><dt>Price</dt><dd>TBA</dd><dt>Status</dt><dd>Coming soon</dd></dl>
-      <div class="row"><a class="btn solid" href="/relnotes/">Details</a></div>
-    </template>
-    <template id="d-stencil-forge">
-      <h3 id="sheet-title">Stencil Forge</h3>
-      <p class="lead">Color-separated stencil layers for Glowforge and Cricut.</p>
-      <dl class="specs"><dt>Runs on</dt><dd>Desktop</dd><dt>Price</dt><dd>TBA</dd><dt>Status</dt><dd>Coming soon</dd></dl>
-    </template>
-    <template id="d-vault-atlas">
-      <picture class="hero hero-phone"><source type="image/webp" srcset="/vault-atlas/img/02-fishing-390.webp 390w, /vault-atlas/img/02-fishing-780.webp 780w" sizes="260px" /><img src="/vault-atlas/img/02-fishing-390.jpg" width="390" height="844" alt="Vault Atlas on iPhone, showing a fishing guide." decoding="async" /></picture>
-      <h3 id="sheet-title">Vault Atlas</h3>
-      <p class="lead">An unofficial Fallout 76 companion for iPhone.</p>
-      <dl class="specs"><dt>Runs on</dt><dd>iOS</dd><dt>Price</dt><dd>TBA</dd><dt>Status</dt><dd>Open beta</dd></dl>
-      <div class="row"><a class="btn solid" href="/vault-atlas/">Details</a></div>
-    </template>
-
-    <div class="sheet-root" id="sheet-root" hidden>
-      <div class="scrim" data-close></div>
-      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-        <div class="sheet-hd">
-          <span class="mono" id="sheet-kind"></span>
-          <button class="x" type="button" data-close aria-label="Close">
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" /></svg>
-          </button>
-        </div>
-        <div class="sheet-body" id="sheet-body"></div>
-      </div>
-    </div>
-
-    <script src="/home.js"></script>
     <script src="/preview-checkout.js"></script>
   </body>
 </html>
