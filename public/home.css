@@ -312,6 +312,210 @@ a.entry:hover .name {
   color: var(--accent);
 }
 
+/* Sections */
+.section-label {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+}
+
+.strip-lead {
+  margin-bottom: clamp(56px, 9vw, 120px);
+}
+
+.top .quote {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.top .quote:hover {
+  color: var(--accent);
+}
+
+/* What we make */
+.offer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 10px;
+  margin: 0 0 clamp(64px, 10vw, 140px);
+  padding: 0;
+  list-style: none;
+}
+
+.big {
+  margin: 4px 0 14px;
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+  max-width: 16ch;
+}
+
+.ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mute);
+  line-height: 1.45;
+}
+
+.ticks li {
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+  max-width: 40ch;
+}
+
+/* Recent work */
+.work {
+  margin-bottom: clamp(64px, 10vw, 140px);
+}
+
+.strip-steps,
+.strip-proof {
+  margin-bottom: 44px;
+}
+
+/* Our own apps */
+.apps {
+  margin-top: clamp(56px, 8vw, 110px);
+}
+
+.apps-sub {
+  margin: -8px 0 14px;
+  color: var(--mute);
+  max-width: 60ch;
+}
+
+.shelf {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.shelf li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--rule);
+  padding: 8px 0;
+}
+
+.shelf .row {
+  display: grid;
+  grid-template-columns: 32px minmax(120px, 13rem) 1fr;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.shelf img {
+  border-radius: 7px;
+}
+
+.shelf .name {
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: 500;
+}
+
+.shelf .kind {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--mute);
+}
+
+.shelf img {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.shelf .row:hover .name {
+  color: var(--accent);
+}
+
+.act {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.go-sm,
+.act .btn {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.go-sm:hover,
+.act .btn:hover {
+  color: var(--accent);
+}
+
+.go-sm[aria-disabled="true"] {
+  cursor: default;
+}
+
+.go-sm[aria-disabled="true"]:hover {
+  color: inherit;
+}
+
+.soon {
+  color: var(--mute);
+}
+
+.fine {
+  margin: 10px 0 0;
+  color: var(--mute);
+}
+
+.fine a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Closing */
+.closing {
+  margin-top: clamp(72px, 11vw, 150px);
+  max-width: 46rem;
+}
+
+.closing h2 {
+  margin: 0 0 8px;
+  font-size: clamp(30px, 4.6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.closing p {
+  margin: 0 0 18px;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.cta:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
 /* How these get made */
 .strip-how .cell p {
   line-height: 1.4;
@@ -332,8 +536,22 @@ a.entry:hover .name {
 
 /* Smaller screens */
 @media (max-width: 959px) {
-  .grid {
+  .grid,
+  .offer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shelf .row {
+    grid-template-columns: 32px 1fr;
+  }
+
+  .shelf .kind {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .shelf img {
+    grid-row: 1 / span 2;
   }
 
   .strip {
@@ -352,8 +570,17 @@ a.entry:hover .name {
 }
 
 @media (max-width: 559px) {
-  .grid {
+  .grid,
+  .offer {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shelf li {
+    flex-wrap: wrap;
+  }
+
+  .act {
+    padding-left: 44px;
   }
 
   .strip {
