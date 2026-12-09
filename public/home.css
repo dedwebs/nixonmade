@@ -648,7 +648,7 @@ a.entry:hover .name {
       background: linear-gradient(var(--rule), var(--rule)) no-repeat 0 0 / 100% 1px;
       animation: rule linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 30%;
+      animation-range: entry 0% entry 85%;
     }
 
     .strip-lead {

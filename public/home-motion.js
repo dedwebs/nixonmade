@@ -13,20 +13,29 @@
   var frame = 0;
   var px = 0;
   var py = 0;
+  var weights = letters.map(function () { return REST; });
 
   function paint() {
     frame = 0;
     var rect = mark.getBoundingClientRect();
     var reach = rect.width * 0.16;
     var near = py > rect.top - reach && py < rect.bottom + reach;
-    letters.forEach(function (el) {
+    if (!near && weights.every(function (w) { return w === REST; })) return;
+    // Read every position first, then write, so layout runs once per frame.
+    var centers = letters.map(function (el) {
       var r = el.getBoundingClientRect();
-      var d = Math.abs(px - (r.left + r.width / 2));
+      return r.left + r.width / 2;
+    });
+    letters.forEach(function (el, i) {
+      var d = Math.abs(px - centers[i]);
       var pull = near ? Math.exp(-(d * d) / (2 * reach * reach)) : 0;
       // Lighter far away, heaviest under the pointer: the overall width
       // stays close to the resting 700 so the mark never overflows.
       var w = near ? Math.round(560 + 340 * pull) : REST;
-      el.style.fontWeight = String(w);
+      if (weights[i] !== w) {
+        weights[i] = w;
+        el.style.fontWeight = String(w);
+      }
     });
   }
 
