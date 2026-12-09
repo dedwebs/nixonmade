@@ -206,18 +206,9 @@ main:focus {
   color: var(--accent);
 }
 
-.go[aria-disabled="true"] {
-  cursor: default;
-}
 
-.go[aria-disabled="true"]:hover {
-  color: var(--ink);
-}
 
 /* Index */
-.index {
-  margin: clamp(48px, 9vw, 120px) 0 clamp(56px, 8vw, 110px);
-}
 
 .grid {
   display: grid;
@@ -289,11 +280,6 @@ a.entry:hover .name {
   border-radius: 14px 14px 0 0;
 }
 
-.panel-mark img {
-  width: 30%;
-  box-shadow: none;
-  border-radius: 22%;
-}
 
 .note {
   margin: 10px 0 0;
@@ -302,15 +288,7 @@ a.entry:hover .name {
   line-height: 1.4;
 }
 
-.note .btn {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 
-.note .btn:hover {
-  color: var(--accent);
-}
 
 /* Sections */
 .section-label {
@@ -336,7 +314,7 @@ a.entry:hover .name {
 /* What we make */
 .offer {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 34px 10px;
   margin: 0 0 clamp(64px, 10vw, 140px);
   padding: 0;
@@ -516,10 +494,6 @@ a.entry:hover .name {
   color: var(--bg);
 }
 
-/* How these get made */
-.strip-how .cell p {
-  line-height: 1.4;
-}
 
 .foot {
   margin-top: clamp(56px, 8vw, 110px);
