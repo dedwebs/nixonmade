@@ -2080,3 +2080,244 @@ body.store .artifact {
     forced-color-adjust: none;
   }
 }
+
+/* Index pass (Dec 2026).
+   Matches the home page (/home.css): white or near-black, grey panels,
+   hairline rules, small grey chrome, the brand's oxblood for hover and
+   focus, and dark mode that follows the system. Checkout markup, the
+   data-checkout controls and the grey fail-closed state are unchanged. */
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --card: #f6f6f6;
+  --ink: #161616;
+  --muted: #6b6b6b;
+  --line: #e4e4e4;
+  --rule: #161616;
+  --accent: #8f2d21;
+  --accent-ink: #6e2017;
+  --accent-soft: #f3ecea;
+  --ok: #2c6a4c;
+  --wait: #8a5a12;
+  --gutter: max(1.6vw, 14px);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0e0e;
+    --card: #171717;
+    --ink: #ececec;
+    --muted: #9a9a9a;
+    --line: #262626;
+    --rule: #ececec;
+    --accent: #e0897c;
+    --accent-ink: #ecaaa0;
+    --accent-soft: #2a1c1a;
+    --ok: #6fc29a;
+    --wait: #e2b35c;
+    --shadow: none;
+    --shadow-lift: none;
+  }
+}
+
+/* Top line: the same small header as the home page. */
+.site-header {
+  position: static;
+  border-bottom: 0;
+  background: var(--bg);
+}
+
+.site-header .inner,
+.product .site-header .inner,
+.legal .site-header .inner,
+.docs .site-header .inner,
+body.store.product .site-header .inner {
+  width: auto;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 var(--gutter);
+}
+
+.brand img {
+  display: none;
+}
+
+.brand-word {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.site-nav {
+  gap: 4px 18px;
+}
+
+.site-nav a,
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.site-nav a {
+  color: var(--muted);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+@media (max-width: 540px) {
+  .site-nav a {
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .site-nav {
+    gap: 4px 14px;
+  }
+}
+
+/* Footer: a hairline and small grey type, as on the home page. */
+.site-footer {
+  border-top: 0;
+  padding: 0 0 28px;
+  font-size: 13px;
+}
+
+.site-footer .inner,
+.product .site-footer .inner,
+.legal .site-footer .inner,
+.docs .site-footer .inner,
+body.store.product .site-footer .inner {
+  width: auto;
+  margin: 0 var(--gutter);
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-name {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.footer-nav a {
+  font-weight: 400;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Words */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+.eyebrow,
+.eyebrow::before {
+  color: var(--muted);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Buttons: pills, ink on paper; oxblood on hover. */
+.btn,
+.btn-buy {
+  border-radius: 999px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  padding-inline: 1.25rem;
+}
+
+.btn:hover,
+.btn-buy:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn:focus-visible,
+.btn-buy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.btn.btn-secondary {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn.btn-secondary:hover {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+a[aria-disabled="true"],
+.btn[aria-disabled="true"],
+a[aria-disabled="true"]:hover,
+.btn[aria-disabled="true"]:hover {
+  background: var(--muted);
+  border-color: var(--muted);
+  color: var(--bg);
+}
+
+.text-link {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.text-link:hover {
+  color: var(--accent);
+}
+
+/* Panels: screenshots sit on grey, like the home page index. */
+.card-shot img,
+.artifact figure,
+.annotated-shot {
+  background: var(--card);
+}
+
+.closing {
+  background: transparent;
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Light app screenshots keep a light edge so they don't float. */
+  .card-shot img,
+  .artifact figure img {
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .artifact-tabs li:first-child {
+    background: var(--card);
+  }
+
+  .pin {
+    border-color: var(--bg);
+  }
+
+  /* Pin numbers sit on the lighter dark-mode accent: dark text reads, white doesn't. */
+  .pin,
+  .pin-notes li::before {
+    color: var(--bg);
+  }
+}
