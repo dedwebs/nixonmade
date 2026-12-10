@@ -1,24 +1,25 @@
-// NixonMade wordmark: letters near the pointer get heavier, like type being
-// set by hand. Uses the variable font's weight axis (400 to 900).
+// NixonMade home page motion, all optional (the page works without it).
+// 1. Footer wordmark: letters near the pointer get heavier, like type being
+//    set by hand, using the variable font's weight axis.
+// 2. Recent work: screenshots tilt slightly toward the pointer.
 // Skipped for touch-only devices and prefers-reduced-motion.
 (function () {
   "use strict";
-  var mark = document.querySelector(".mark span[aria-hidden]");
-  if (!mark) return;
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var letters = Array.prototype.slice.call(mark.querySelectorAll(".ch"));
+  var mark = document.querySelector(".mark .word");
+  var letters = mark ? Array.prototype.slice.call(mark.querySelectorAll(".ch")) : [];
   var REST = 700;
+  var weights = letters.map(function () { return REST; });
   var frame = 0;
   var px = 0;
-  var py = 0;
-  var weights = letters.map(function () { return REST; });
+  var py = -1e6;
 
-  function paint() {
-    frame = 0;
+  function paintMark() {
+    if (!mark) return;
     var rect = mark.getBoundingClientRect();
-    var reach = rect.width * 0.16;
+    var reach = rect.width * 0.14;
     var near = py > rect.top - reach && py < rect.bottom + reach;
     if (!near && weights.every(function (w) { return w === REST; })) return;
     // Read every position first, then write, so layout runs once per frame.
@@ -29,9 +30,9 @@
     letters.forEach(function (el, i) {
       var d = Math.abs(px - centers[i]);
       var pull = near ? Math.exp(-(d * d) / (2 * reach * reach)) : 0;
-      // Lighter far away, heaviest under the pointer: the overall width
-      // stays close to the resting 700 so the mark never overflows.
-      var w = near ? Math.round(560 + 340 * pull) : REST;
+      // Lighter far away, heaviest under the pointer, so the width stays
+      // close to the resting 700 and the mark never overflows.
+      var w = near ? Math.round(520 + 380 * pull) : REST;
       if (weights[i] !== w) {
         weights[i] = w;
         el.style.fontWeight = String(w);
@@ -39,15 +40,39 @@
     });
   }
 
-  function onMove(e) {
-    px = e.clientX;
-    py = e.clientY;
+  function paint() {
+    frame = 0;
+    paintMark();
+  }
+
+  function schedule() {
     if (!frame) frame = requestAnimationFrame(paint);
   }
 
-  document.addEventListener("pointermove", onMove, { passive: true });
+  document.addEventListener("pointermove", function (e) {
+    px = e.clientX;
+    py = e.clientY;
+    schedule();
+  }, { passive: true });
+
   document.addEventListener("pointerleave", function () {
     py = -1e6;
-    if (!frame) frame = requestAnimationFrame(paint);
+    schedule();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".shot"), function (shot) {
+    var target = shot.firstElementChild;
+    if (!target) return;
+    shot.addEventListener("pointermove", function (e) {
+      var r = shot.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      target.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
+      target.style.setProperty("--rx", (y * -5).toFixed(2) + "deg");
+    }, { passive: true });
+    shot.addEventListener("pointerleave", function () {
+      target.style.setProperty("--ry", "0deg");
+      target.style.setProperty("--rx", "0deg");
+    });
   });
 })();
