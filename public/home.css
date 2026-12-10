@@ -1385,7 +1385,25 @@ main:focus {
     transform: none !important;
   }
 
-  .reveal .pipeline::after {
-    width: 100% !important;
+  /* The rail keeps its normal shape (a line, not a block) and every box
+     prints ticked, whether or not the checklist was scrolled to. */
+  .reveal .pipeline:not(.in-rail)::after {
+    width: 100%;
+    height: 2px;
+  }
+
+  /* Outlined box with a dark tick, readable with or without "Print
+     backgrounds". */
+  .node,
+  .reveal .pipeline:not(.in-rail) .node {
+    background: none;
+    color: var(--heavy);
+  }
+}
+
+@media print and (max-width: 959px) {
+  .reveal .pipeline:not(.in-rail)::after {
+    width: 2px;
+    height: 100%;
   }
 }
