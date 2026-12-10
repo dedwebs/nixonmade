@@ -46,13 +46,13 @@
 
     <main id="content" tabindex="-1">
       <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Joe Nixon and a team of AI coding agents</p>
-          <h1 id="hero-heading">Websites and apps, <em>made to order.</em><span class="cursor" aria-hidden="true"></span></h1>
+        <p class="who">Joe Nixon and a team of AI coding agents</p>
+        <h1 id="hero-heading">Websites and apps,<br /> made&nbsp;to&nbsp;order.<span class="cursor" aria-hidden="true"></span></h1>
+        <div class="hero-row">
           <p class="lede">For small businesses and teams. Engineers, QA, security and release work as one crew to build what used to take a team of programmers, and every change is checked before it ships.</p>
           <div class="actions">
             <a class="btn" href="mailto:hello@nixonmade.com?subject=Quote%20request">Ask for a quote</a>
-            <a class="btn btn-ghost" href="#work">See recent work</a>
+            <a class="link" href="#work">See recent work</a>
           </div>
           <dl class="specs">
             <div><dt>Sites live</dt><dd>2</dd></div>
@@ -63,29 +63,56 @@
         </div>
 
         <figure class="console" aria-labelledby="console-cap">
-          <div class="console-bar">
-            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="console-title">ship-log · nixonmade · PR #56</span>
-            <span class="tag">Real run</span>
+          <div class="runs">
+            <input class="run-input" type="radio" name="run" id="run-56" checked />
+            <input class="run-input" type="radio" name="run" id="run-55" />
+            <input class="run-input" type="radio" name="run" id="run-57" />
+            <div class="picker">
+              <p class="picker-head">Ship log<span>Pick a real run</span></p>
+              <label for="run-56"><b>PR #56</b><span>Restyle product pages</span><i class="pill pill-fix">fail, fixed, pass</i></label>
+              <label for="run-55"><b>PR #55</b><span>New home page</span><i class="pill pill-fix">fail, fixed, pass</i></label>
+              <label for="run-57"><b>PR #57</b><span>Header links, previews</span><i class="pill">pass</i></label>
+            </div>
+            <div class="logs">
+              <ol class="log log-56" aria-label="PR #56 log">
+                <li><span class="k">open</span>PR #56 <span class="m">restyle product and policy pages</span></li>
+                <li><span class="k">build</span>worker and pages <span class="r ok">ok</span></li>
+                <li><span class="k">test</span>vitest <span class="r ok">86/86</span></li>
+                <li><span class="k">review</span>pre-launch at cbee85d <span class="r bad">FAIL</span></li>
+                <li class="sub">dark mode: Toolwarden pin numbers at 2.61:1 contrast, need 4.5:1</li>
+                <li><span class="k">fix</span>ffa98cb <span class="m">pin numbers now 7.4:1</span></li>
+                <li><span class="k">review</span>pre-launch at ffa98cb <span class="r ok">PASS</span></li>
+                <li><span class="k">proof</span>screen recording attached</li>
+                <li><span class="k">approve</span>Joe: “Yes, deploy it”</li>
+                <li class="last"><span class="k">ship</span>merged ce3467b <span class="r live">LIVE</span><span class="cursor" aria-hidden="true"></span></li>
+              </ol>
+              <ol class="log log-55" aria-label="PR #55 log">
+                <li><span class="k">open</span>PR #55 <span class="m">lead the home page with made to order</span></li>
+                <li><span class="k">review</span>pre-launch at 5baefa7 <span class="r bad">FAIL</span></li>
+                <li class="sub">copy: “until you're happy with it” promised more than the agreed terms</li>
+                <li><span class="k">fix</span>3b8c4e4 <span class="m">“You see the work and ask for changes before it launches.”</span></li>
+                <li><span class="k">review</span>pre-launch at 3b8c4e4 <span class="r ok">PASS</span></li>
+                <li><span class="k">proof</span>screen recording attached</li>
+                <li><span class="k">approve</span>Joe's go-ahead</li>
+                <li class="last"><span class="k">ship</span>merged 9f93f35 <span class="r live">LIVE</span><span class="cursor" aria-hidden="true"></span></li>
+              </ol>
+              <ol class="log log-57" aria-label="PR #57 log">
+                <li><span class="k">open</span>PR #57 <span class="m">fix home header links, redo 19 preview images</span></li>
+                <li><span class="k">build</span>worker and pages <span class="r ok">ok</span></li>
+                <li><span class="k">test</span>vitest <span class="r ok">86/86</span></li>
+                <li><span class="k">review</span>pre-launch at 0c50f31 <span class="r ok">PASS</span></li>
+                <li><span class="k">proof</span>screen recording attached</li>
+                <li><span class="k">approve</span>Joe: “Yes, deploy it”</li>
+                <li class="last"><span class="k">ship</span>merged 8ddeef9 <span class="r live">LIVE</span><span class="cursor" aria-hidden="true"></span></li>
+              </ol>
+            </div>
           </div>
-          <ol class="log">
-            <li><span class="k">open</span>PR #56 <span class="m">restyle product and policy pages</span></li>
-            <li><span class="k">build</span>worker and pages <span class="r ok">ok</span></li>
-            <li><span class="k">test</span>vitest <span class="r ok">86/86</span></li>
-            <li><span class="k">review</span>pre-launch at cbee85d <span class="r bad">FAIL</span></li>
-            <li class="sub">dark mode: step numbers at 2.61:1 contrast, need 4.5:1</li>
-            <li><span class="k">fix</span>ffa98cb <span class="m">numbers now 7.8:1</span></li>
-            <li><span class="k">review</span>pre-launch at ffa98cb <span class="r ok">PASS</span></li>
-            <li><span class="k">proof</span>screen recording attached</li>
-            <li><span class="k">approve</span>Joe: “Yes, deploy it”</li>
-            <li class="last"><span class="k">ship</span>merged ce3467b <span class="r live">LIVE</span><span class="cursor" aria-hidden="true"></span></li>
-          </ol>
-          <figcaption id="console-cap">The log of a real change to this site on Dec 8 2026. The review caught a bug, it was fixed, and nothing shipped until it passed. <a href="https://github.com/dedwebs/nixonmade/pull/56" rel="noopener noreferrer">Read PR #56</a></figcaption>
+          <figcaption id="console-cap">Real changes to this site, Dec 8 2026. When the review finds a problem, it is fixed and reviewed again, and nothing ships until it passes. Read them on GitHub: <a href="https://github.com/dedwebs/nixonmade/pull/56" rel="noopener noreferrer">#56</a>, <a href="https://github.com/dedwebs/nixonmade/pull/55" rel="noopener noreferrer">#55</a>, <a href="https://github.com/dedwebs/nixonmade/pull/57" rel="noopener noreferrer">#57</a>.</figcaption>
         </figure>
       </section>
 
       <section class="make" aria-labelledby="make-heading">
-        <h2 id="make-heading" class="kicker"><span>01</span>What we make</h2>
+        <h2 id="make-heading" class="kicker"><span aria-hidden="true">~/what-we-make</span>What we make</h2>
         <div class="make-grid">
           <article class="offer">
             <h3>Websites <span>For small businesses</span></h3>
@@ -110,12 +137,12 @@
       </section>
 
       <section class="work" id="work" aria-labelledby="work-heading">
-        <h2 id="work-heading" class="kicker"><span>02</span>Recent work</h2>
+        <h2 id="work-heading" class="kicker"><span aria-hidden="true">~/work</span>Recent work</h2>
         <ol class="showcase">
           <li class="case case-wide">
             <a class="shot" href="https://nixoreno.com" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
               <span class="frame">
-                <span class="frame-bar"><i></i><i></i><i></i><span>nixoreno.com</span></span>
+                <span class="frame-bar"><span><i>https://</i>nixoreno.com</span></span>
                 <picture>
                   <source type="image/webp" srcset="/img/work/nixoreno-560.webp 560w, /img/work/nixoreno-1018.webp 1018w" sizes="(min-width: 960px) 52vw, 92vw" />
                   <img src="/img/work/nixoreno-1018.jpg" srcset="/img/work/nixoreno-560.jpg 560w, /img/work/nixoreno-1018.jpg 1018w" sizes="(min-width: 960px) 52vw, 92vw" width="1018" height="764" alt="" decoding="async" />
@@ -123,7 +150,6 @@
               </span>
             </a>
             <div class="case-text">
-              <p class="case-no">03</p>
               <h3><a href="https://nixoreno.com" rel="noopener noreferrer">nixoreno.com</a></h3>
               <p>Joe's own portfolio site: five bands' records with their cover art, 30 of his artworks, and his apps.</p>
               <p class="meta"><span>Website</span><span>Next.js</span><span class="live">Live</span></p>
@@ -131,15 +157,26 @@
           </li>
           <li class="case case-phone">
             <a class="shot" href="/vault-atlas/" tabindex="-1" aria-hidden="true">
-              <span class="phone">
+              <span class="phone phone-l">
                 <picture>
-                  <source type="image/webp" srcset="/vault-atlas/img/01-home-390.webp 390w, /vault-atlas/img/01-home-780.webp 780w" sizes="(min-width: 960px) 16vw, 60vw" />
+                  <source type="image/webp" srcset="/vault-atlas/img/05-search-390.webp 390w, /vault-atlas/img/05-search-780.webp 780w" sizes="(min-width: 960px) 14vw, 30vw" />
+                  <img src="/vault-atlas/img/05-search-390.jpg" width="390" height="844" alt="" loading="lazy" decoding="async" />
+                </picture>
+              </span>
+              <span class="phone phone-c">
+                <picture>
+                  <source type="image/webp" srcset="/vault-atlas/img/01-home-390.webp 390w, /vault-atlas/img/01-home-780.webp 780w" sizes="(min-width: 960px) 14vw, 30vw" />
                   <img src="/vault-atlas/img/01-home-390.jpg" width="390" height="844" alt="" loading="lazy" decoding="async" />
+                </picture>
+              </span>
+              <span class="phone phone-r">
+                <picture>
+                  <source type="image/webp" srcset="/vault-atlas/img/04-builds-390.webp 390w, /vault-atlas/img/04-builds-780.webp 780w" sizes="(min-width: 960px) 14vw, 30vw" />
+                  <img src="/vault-atlas/img/04-builds-390.jpg" width="390" height="844" alt="" loading="lazy" decoding="async" />
                 </picture>
               </span>
             </a>
             <div class="case-text">
-              <p class="case-no">02</p>
               <h3><a href="/vault-atlas/">Vault Atlas</a></h3>
               <p>A native iPhone companion app for a video game, with widgets and offline search.</p>
               <p class="meta"><span>iPhone app</span><span>SwiftUI</span><span class="beta">Open beta</span></p>
@@ -148,7 +185,7 @@
           <li class="case case-wide case-flip">
             <a class="shot" href="/toolwarden/" tabindex="-1" aria-hidden="true">
               <span class="frame">
-                <span class="frame-bar"><i></i><i></i><i></i><span>Toolwarden</span></span>
+                <span class="frame-bar"><span>Toolwarden<i> · practice mode</i></span></span>
                 <picture>
                   <source type="image/webp" srcset="/img/toolwarden/devices-580.webp 580w, /img/toolwarden/devices-1160.webp 1160w" sizes="(min-width: 960px) 52vw, 92vw" />
                   <img src="/img/toolwarden/devices-580.png" width="580" height="372" alt="" loading="lazy" decoding="async" />
@@ -156,7 +193,6 @@
               </span>
             </a>
             <div class="case-text">
-              <p class="case-no">01</p>
               <h3><a href="/toolwarden/">Toolwarden</a></h3>
               <p>A desktop app and command-line tool for Jamf Pro admins, with a practice mode that runs every button on fake data.</p>
               <p class="meta"><span>Mac app and CLI</span><span>Python</span><span class="beta">In progress</span></p>
@@ -166,7 +202,7 @@
       </section>
 
       <section class="process" id="process" aria-labelledby="process-heading">
-        <h2 id="process-heading" class="kicker"><span>03</span>How it works</h2>
+        <h2 id="process-heading" class="kicker"><span aria-hidden="true">~/how-it-works</span>How it works</h2>
         <p class="section-big">From your first message to a launch you own.</p>
         <ol class="pipeline">
           <li>
@@ -198,7 +234,7 @@
       </section>
 
       <section class="apps" id="apps" aria-labelledby="apps-heading">
-        <h2 id="apps-heading" class="kicker"><span>04</span>Our own apps</h2>
+        <h2 id="apps-heading" class="kicker"><span aria-hidden="true">~/apps</span>Our own apps</h2>
         <p class="apps-sub">Tools Joe built for his own job as a Mac admin. They're how we test our process, and they're for sale.</p>
         <ul class="shelf">
           <li>
@@ -230,7 +266,7 @@
         <p>Tell us what it needs to do. You'll get a fixed quote back from Joe.</p>
         <div class="actions">
           <a class="btn" href="mailto:hello@nixonmade.com?subject=Quote%20request">Ask for a quote</a>
-          <a class="btn btn-ghost" href="mailto:hello@nixonmade.com">hello@nixonmade.com</a>
+          <a class="link" href="mailto:hello@nixonmade.com">hello@nixonmade.com</a>
         </div>
       </section>
     </main>

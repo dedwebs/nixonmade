@@ -60,7 +60,7 @@
     schedule();
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".shot"), function (shot) {
+  Array.prototype.forEach.call(document.querySelectorAll(".case-wide .shot"), function (shot) {
     var target = shot.firstElementChild;
     if (!target) return;
     shot.addEventListener("pointermove", function (e) {
