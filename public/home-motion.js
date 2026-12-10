@@ -1,12 +1,64 @@
 // NixonMade home page motion, all optional (the page works without it).
-// 1. Footer wordmark: letters near the pointer get heavier, like type being
+// 1. Scroll reveals: blocks rise in as they come into view. The page only
+//    hides them after this script has started watching, so a failure here
+//    leaves everything visible.
+// 2. Footer wordmark: letters near the pointer get heavier, like type being
 //    set by hand, using the variable font's weight axis.
-// 2. Recent work: screenshots tilt slightly toward the pointer.
-// Skipped for touch-only devices and prefers-reduced-motion.
+// 3. Recent work: screenshots tilt slightly toward the pointer.
+// All of it is skipped for prefers-reduced-motion; 2 and 3 need a mouse.
 (function () {
   "use strict";
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  if ("IntersectionObserver" in window) {
+    var root = document.documentElement;
+    var blocks = document.querySelectorAll(
+      ".offer, .case-text, .shot, .pipeline li, .shelf li, .closing > *"
+    );
+    var rail = document.querySelector(".pipeline");
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add(entry.target === rail ? "in-rail" : "in");
+        seen.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    // Anything already on screen (or above it) shows at once, so nothing
+    // flickers on load or after a jump to an anchor.
+    var fold = window.innerHeight;
+    Array.prototype.forEach.call(blocks, function (el) {
+      if (el.getBoundingClientRect().top < fold) el.classList.add("in");
+      else seen.observe(el);
+    });
+    if (rail) {
+      if (rail.getBoundingClientRect().top < fold * 0.85) rail.classList.add("in-rail");
+      else seen.observe(rail);
+    }
+    // Safety net that needs no observer: on scroll or resize, show any block
+    // that has reached the screen. If the observer never fires, nothing can
+    // stay hidden once you scroll to it.
+    var pending = 0;
+    function sweep() {
+      pending = 0;
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(blocks, function (el) {
+        if (!el.classList.contains("in") && el.getBoundingClientRect().top < h) el.classList.add("in");
+      });
+      if (rail && !rail.classList.contains("in-rail") && rail.getBoundingClientRect().top < h) {
+        rail.classList.add("in-rail");
+      }
+    }
+    function onScroll() {
+      if (!pending) pending = requestAnimationFrame(sweep);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("hashchange", onScroll);
+
+    root.classList.add("reveal");
+  }
+
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   var mark = document.querySelector(".mark .word");
   var letters = mark ? Array.prototype.slice.call(mark.querySelectorAll(".ch")) : [];
