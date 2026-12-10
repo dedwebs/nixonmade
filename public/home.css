@@ -1238,6 +1238,10 @@ main:focus {
     padding-left: calc(2ch + 10px + 7ch + 10px);
   }
 
+  .log .last .cursor {
+    display: none;
+  }
+
   .shelf .row {
     flex-basis: 100%;
   }
