@@ -1380,6 +1380,22 @@ main:focus {
 
 /* Print everything, whether or not it has been scrolled to. */
 @media print {
+  /* Always print the light theme: dark-mode text is pale and would print
+     light on white paper when backgrounds are off. */
+  :root {
+    color-scheme: light;
+    --bg: #f3eee4;
+    --bg-2: #ebe4d6;
+    --text: #1c1612;
+    --mute: #665b52;
+    --rule: #d3c9ba;
+    --heavy: #1c1612;
+    --accent: #8f2d21;
+    --ink: #1c1612;
+    --ink-2: #251e19;
+    --ink-line: #3a2f27;
+  }
+
   .reveal :is(.offer, .case-text, .shot, .pipeline li, .shelf li, .closing > *) {
     opacity: 1 !important;
     transform: none !important;
