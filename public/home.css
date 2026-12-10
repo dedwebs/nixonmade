@@ -32,12 +32,6 @@
   src: url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
 }
 
-@property --fill {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 100%;
-}
-
 :root {
   color-scheme: light dark;
   --bg: #f3eee4;
@@ -813,7 +807,6 @@ main:focus {
 }
 
 .pipeline::after {
-  width: var(--fill);
   background: var(--heavy);
 }
 
@@ -1154,7 +1147,12 @@ main:focus {
   }
 
   .pipeline::after {
-    height: var(--fill);
+    height: 100%;
+  }
+
+  .reveal .pipeline:not(.in-rail)::after {
+    width: 2px;
+    height: 0;
   }
 
   .node {
@@ -1337,51 +1335,45 @@ main:focus {
     }
   }
 
-  @supports (animation-timeline: view()) {
-    .offer,
-    .case-text,
-    .shot,
-    .pipeline li,
-    .shelf li,
-    .closing > * {
-      animation: rise cubic-bezier(0.2, 0.8, 0.2, 1) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-
-    .pipeline li:nth-child(2) { animation-range: entry 6% entry 66%; }
-    .pipeline li:nth-child(3) { animation-range: entry 12% entry 72%; }
-    .pipeline li:nth-child(4) { animation-range: entry 18% entry 78%; }
-    .pipeline li:nth-child(5) { animation-range: entry 24% entry 84%; }
-
-    /* Each box ticks as it comes into view. */
-    .node {
-      animation: tick linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 40%;
-    }
-
-    @keyframes tick {
-      from {
-        background: var(--bg);
-        color: transparent;
-      }
-    }
-
-    /* The rail fills as the section scrolls through the screen. */
-    .pipeline {
-      animation: fill linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 55%;
-    }
-
-    @keyframes fill {
-      from {
-        --fill: 0%;
-      }
-      to {
-        --fill: 100%;
-      }
-    }
+  /* Scroll reveals. home-motion.js adds .reveal to <html> only when it can
+     watch the page, and .in to each block as it comes into view, so nothing
+     can stay hidden if the script, IntersectionObserver or anything else
+     fails. (CSS scroll-driven animations left blocks invisible in Safari.) */
+  .reveal :is(.offer, .case-text, .shot, .pipeline li, .shelf li, .closing > *) {
+    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+
+  .reveal :is(.offer, .case-text, .shot, .pipeline li, .shelf li, .closing > *):not(.in) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  .reveal .pipeline li:nth-child(2) { transition-delay: 0.08s; }
+  .reveal .pipeline li:nth-child(3) { transition-delay: 0.16s; }
+  .reveal .pipeline li:nth-child(4) { transition-delay: 0.24s; }
+  .reveal .pipeline li:nth-child(5) { transition-delay: 0.32s; }
+
+  /* The rail fills and each box ticks once the checklist is in view. */
+  .reveal .pipeline::after {
+    transition: width 1.4s 0.2s cubic-bezier(0.4, 0, 0.2, 1), height 1.4s 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal .pipeline:not(.in-rail)::after {
+    width: 0;
+  }
+
+  .reveal .node {
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .reveal .pipeline:not(.in-rail) .node {
+    background: var(--bg);
+    color: transparent;
+  }
+
+  .reveal .pipeline li:nth-child(1) .node { transition-delay: 0.3s; }
+  .reveal .pipeline li:nth-child(2) .node { transition-delay: 0.55s; }
+  .reveal .pipeline li:nth-child(3) .node { transition-delay: 0.8s; }
+  .reveal .pipeline li:nth-child(4) .node { transition-delay: 1.05s; }
+  .reveal .pipeline li:nth-child(5) .node { transition-delay: 1.3s; }
 }
