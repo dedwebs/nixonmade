@@ -1377,3 +1377,15 @@ main:focus {
   .reveal .pipeline li:nth-child(4) .node { transition-delay: 1.05s; }
   .reveal .pipeline li:nth-child(5) .node { transition-delay: 1.3s; }
 }
+
+/* Print everything, whether or not it has been scrolled to. */
+@media print {
+  .reveal :is(.offer, .case-text, .shot, .pipeline li, .shelf li, .closing > *) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal .pipeline::after {
+    width: 100% !important;
+  }
+}

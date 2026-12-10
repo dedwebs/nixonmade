@@ -34,6 +34,27 @@
       if (rail.getBoundingClientRect().top < fold * 0.85) rail.classList.add("in-rail");
       else seen.observe(rail);
     }
+    // Safety net that needs no observer: on scroll or resize, show any block
+    // that has reached the screen. If the observer never fires, nothing can
+    // stay hidden once you scroll to it.
+    var pending = 0;
+    function sweep() {
+      pending = 0;
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(blocks, function (el) {
+        if (!el.classList.contains("in") && el.getBoundingClientRect().top < h) el.classList.add("in");
+      });
+      if (rail && !rail.classList.contains("in-rail") && rail.getBoundingClientRect().top < h) {
+        rail.classList.add("in-rail");
+      }
+    }
+    function onScroll() {
+      if (!pending) pending = requestAnimationFrame(sweep);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("hashchange", onScroll);
+
     root.classList.add("reveal");
   }
 
