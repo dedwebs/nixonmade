@@ -1380,12 +1380,46 @@ main:focus {
 
 /* Print everything, whether or not it has been scrolled to. */
 @media print {
+  /* Always print the light theme: dark-mode text is pale and would print
+     light on white paper when backgrounds are off. */
+  :root {
+    color-scheme: light;
+    --bg: #f3eee4;
+    --bg-2: #ebe4d6;
+    --text: #1c1612;
+    --mute: #665b52;
+    --rule: #d3c9ba;
+    --heavy: #1c1612;
+    --accent: #8f2d21;
+    --ink: #1c1612;
+    --ink-2: #251e19;
+    --ink-line: #3a2f27;
+  }
+
   .reveal :is(.offer, .case-text, .shot, .pipeline li, .shelf li, .closing > *) {
     opacity: 1 !important;
     transform: none !important;
   }
 
-  .reveal .pipeline::after {
-    width: 100% !important;
+  /* The rail keeps its normal shape (a line, not a block) and every box
+     prints ticked, whether or not the checklist was scrolled to. */
+  .reveal .pipeline:not(.in-rail)::after {
+    width: 100%;
+    height: 2px;
+  }
+
+  /* Outlined box with a dark tick, readable with or without "Print
+     backgrounds". */
+  .node,
+  .reveal .pipeline:not(.in-rail) .node {
+    background: none;
+    color: var(--heavy);
+  }
+}
+
+@media print and (max-width: 959px) {
+  .reveal .pipeline:not(.in-rail)::after {
+    width: 2px;
+    height: 100%;
   }
 }
