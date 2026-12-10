@@ -1255,6 +1255,15 @@ main:focus {
    records, the cursor waits for the next command, the checklist ticks as
    you read it. Off for prefers-reduced-motion; without scroll-driven
    animation support the page is simply static. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
