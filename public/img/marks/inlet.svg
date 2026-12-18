@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Inlet">
+  <rect width="128" height="128" rx="28" fill="#f5f7fa"/>
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="#0b1220" stroke-width="6"/>
+  <path d="M64 26v42" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="square"/>
+  <path d="M48 54l16 16 16-16" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="square"/>
+  <path d="M32 72v26h64V72" fill="none" stroke="#0b1220" stroke-width="6" stroke-linecap="square"/>
+</svg>

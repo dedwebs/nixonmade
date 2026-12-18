@@ -915,7 +915,7 @@ main:focus {
   color: var(--ink-mute);
 }
 
-.shelf .row:hover .name {
+.shelf a.row:hover .name {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
