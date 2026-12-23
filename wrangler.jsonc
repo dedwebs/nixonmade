@@ -122,8 +122,8 @@
     // $5-$500, default $20. /stickler/support/donate and the app's old amount
     // paths (5, 10, 20, other) all redirect here. Empty means they answer 503.
     "STICKLER_SUPPORT_LINK": "https://donate.stripe.com/bJe9ANbd701cfQ9dVDeQM04",
-    // Fleet Sheets donations, same rules. FILL THIS IN BEFORE DEPLOYING: empty
-    // means every Fleet Sheets Donate button answers 503.
-    "FLEET_SHEETS_SUPPORT_LINK": ""
+    // Fleet Sheets donations, same rules. Live: plink_1UpwEn9YvevV3dxlJht5gCzd,
+    // donor picks $5-$500, default $20. Empty means Donate answers 503.
+    "FLEET_SHEETS_SUPPORT_LINK": "https://donate.stripe.com/6oUbIVepj29k5bv3gZeQM06"
   }
 }

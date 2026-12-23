@@ -55,6 +55,10 @@ describe("/fleet-sheets/support", () => {
       expect(res.headers.get("location")).toBe(LINK);
     }
   });
+  it("uses the live donation link from wrangler.jsonc", async () => {
+    const res = await call(env as E, "/fleet-sheets/support/donate");
+    expect(res.headers.get("location")).toBe("https://donate.stripe.com/6oUbIVepj29k5bv3gZeQM06");
+  });
   it("answers 503 naming Fleet Sheets when the link is unset or unsafe", async () => {
     for (const link of ["", "https://evil.com/x"]) {
       const res = await call(withEnv({ FLEET_SHEETS_SUPPORT_LINK: link }), "/fleet-sheets/support/donate");

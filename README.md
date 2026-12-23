@@ -28,7 +28,7 @@ Stickler is a free product (`kind: free` in `src/products.ts`). It has no Stripe
 Fleet Sheets used to cost $29 and is now free, with the same routes and limits as Stickler (`src/fleet-sheets.ts`).
 
 - `GET`/`HEAD /fleet-sheets/download` streams `PRODUCT_FLEET_SHEETS_KEY`. The key must start with `FleetSheets-`, so a wrong var can't serve a paid file. It has its own daily counter and shares the per-connection one.
-- `GET /fleet-sheets/support/donate` redirects to `FLEET_SHEETS_SUPPORT_LINK`. The Mac app and its docs open this path, so keep it. Unset answers 503: **set it before deploying.**
+- `GET /fleet-sheets/support/donate` redirects to `FLEET_SHEETS_SUPPORT_LINK` (live: `plink_1UpwEn9YvevV3dxlJht5gCzd`, donor picks $5–$500). The Mac app and its docs open this path, so keep it. Unset or invalid answers 503.
 - `/fleet-sheets/support/thanks/` is where Stripe sends donors afterwards.
 - The product stays in the paid catalog only so earlier buyers' `/thanks` and `/redownload` links still work.
 
