@@ -1,27 +1,10 @@
 /**
- * Fleet Sheets checkout and support.
- * STRIPE_LINK and SUPPORT_EMAIL live only in this object.
+ * Fleet Sheets support address, for the earlier buyers' thank-you page.
+ * SUPPORT_EMAIL lives only in this object.
  */
 const FLEET_SHEETS = Object.freeze({
-  STRIPE_LINK: "https://buy.stripe.com/aFabIVchb29k47r9FneQM02",
   SUPPORT_EMAIL: "hello@nixonmade.com",
 });
-
-function fleetSheetsIsHttpsUrl(value) {
-  if (typeof value !== "string") return false;
-  let url;
-  try {
-    url = new URL(value);
-  } catch (error) {
-    return false;
-  }
-  return (
-    url.protocol === "https:" &&
-    url.hostname.length > 0 &&
-    url.username === "" &&
-    url.password === ""
-  );
-}
 
 function fleetSheetsIsEmail(value) {
   return (
@@ -44,13 +27,7 @@ function fleetSheetsApply() {
       el.textContent = value;
       el.setAttribute("href", "mailto:" + value);
       el.removeAttribute("aria-disabled");
-      return;
     }
-    if (key !== "STRIPE_LINK") return;
-    // Checkout hrefs are applied only by /preview-checkout.js, and only on
-    // nixonmade.com. Do not write a Stripe URL into the DOM here.
-    el.removeAttribute("href");
-    el.setAttribute("aria-disabled", "true");
   });
 }
 

@@ -1,5 +1,6 @@
 import { allowIp, issueDownload, markPaymentRefunded, openSignedFile } from "./access";
 import type { Env } from "./env";
+import { handleFleetSheets, isFleetSheetsPath } from "./fleet-sheets";
 import { PurchaseGate } from "./gate";
 import {
   applySecurityHeaders,
@@ -266,6 +267,9 @@ export default {
       }
       if (isSticklerPath(url.pathname)) {
         return await handleStickler(request, env, url);
+      }
+      if (isFleetSheetsPath(url.pathname)) {
+        return await handleFleetSheets(request, env, url);
       }
       if (LEGACY_THANKS.has(url.pathname)) {
         return await handleLegacyThanks(request, env, url);

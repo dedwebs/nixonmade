@@ -70,4 +70,6 @@ export interface Env {
   RATE_LIMIT_UPDATES_PER_DAY?: string;
   /** Stripe Payment Link code (`buy.stripe.com/<code>`) or the full buy/donate.stripe.com URL. */
   STICKLER_SUPPORT_LINK?: string;
+  /** Same shape, for Fleet Sheets donations. Unset or invalid answers 503. */
+  FLEET_SHEETS_SUPPORT_LINK?: string;
 }
