@@ -4,7 +4,7 @@ import worker from "../src/index";
 import { loadCatalog, loadFreeProduct, matchProduct } from "../src/products";
 import { nextIp, request, putProduct } from "./support";
 
-const KEY = "FleetSheets-v1.2.1-macOS.dmg";
+const KEY = "FleetSheets-v1.2.2-macOS.dmg";
 const LINK = "https://donate.stripe.com/test_fleet";
 type E = Cloudflare.Env;
 
