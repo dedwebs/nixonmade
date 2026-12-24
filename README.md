@@ -119,7 +119,7 @@ Vars in `wrangler.jsonc` (not secrets). Empty link and price lists fail closed: 
 | `PRODUCT_FIELD_KIT_TITLE` | Title on the download page. |
 | `PRODUCT_SHIP_KIT_*` | Same shape. Put both the $49 kit and the $299 done-for-you ids here if both should deliver the same zip. |
 | `PRODUCT_FLEET_SHEETS_LIVE_LINKS` / `PRODUCT_FLEET_SHEETS_LIVE_PRICES` | Live Payment Link `plink_1UVcxz9YvevV3dxlEFkHsQlc` and price `price_1UVcxv9YvevV3dxllPPANBuz`. These are allowlist ids, not secrets. |
-| `PRODUCT_FLEET_SHEETS_KEY` | Private R2 object key `FleetSheets-v1.2.2-macOS.dmg` (1.2.2). SHA-256 `@@SHA@@`, @@SIZE@@ bytes. |
+| `PRODUCT_FLEET_SHEETS_KEY` | Private R2 object key `FleetSheets-v1.2.2-macOS.dmg` (1.2.2). SHA-256 `34e2e39d9ce14d259cc5262e7ea8da88afa1155e4edd22d6f1c5547f55629c61`, 18496921 bytes. |
 | `PRODUCT_FLEET_SHEETS_FILENAME` | Name the browser saves. `nixonmade-fleet-sheets.dmg`. |
 | `PRODUCT_FLEET_SHEETS_TITLE` | Title on the download page. Default `Fleet Sheets`. |
 | `PRODUCT_MERRY_LEDGER_*` | Merry Ledger, $7 live: Payment Link `plink_1Ufa1V9YvevV3dxl8uWkcjY7`, price `price_1Ufa1L9YvevV3dxlTONS9Qa6`. Private R2 object `products/merry-ledger.zip` (one offline HTML file plus a read-me), saved as `nixonmade-merry-ledger.zip`. No test-mode ids. |

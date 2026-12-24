@@ -74,8 +74,8 @@
     // Field Kit and Ship Kit live lists stay empty, so a live session for those
     // products fails closed.
     // R2 object FleetSheets-v1.2.2-macOS.dmg (Fleet Sheets 1.2.2 build 4, notarized)
-    // sha256 @@SHA@@
-    // @@SIZE@@ bytes
+    // sha256 34e2e39d9ce14d259cc5262e7ea8da88afa1155e4edd22d6f1c5547f55629c61
+    // 18496921 bytes
     "PRODUCT_FLEET_SHEETS_LIVE_LINKS": "plink_1UVcxz9YvevV3dxlEFkHsQlc",
     "PRODUCT_FLEET_SHEETS_LIVE_PRICES": "price_1UVcxv9YvevV3dxllPPANBuz",
     "PRODUCT_FLEET_SHEETS_KEY": "FleetSheets-v1.2.2-macOS.dmg",
