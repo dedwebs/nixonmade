@@ -1,3 +1,4 @@
+import type { FreeProductSlug } from "./products";
 import { escapeHtml } from "./http";
 
 function page(title: string, main: string): string {
@@ -125,11 +126,12 @@ export function freeUnavailablePage(): string {
   );
 }
 
-export function supportUnavailablePage(): string {
+export function supportUnavailablePage(slug: FreeProductSlug): string {
+  const name = slug === "stickler" ? "Stickler" : "Fleet Sheets";
   return page(
     "Support links aren't set up yet — Nixon Made",
     `<h1>Support links aren't set up yet.</h1>
       <p class="lede">Thank you for wanting to help. This isn't ready yet, so please check back soon.</p>
-      <p><a href="/stickler/">Back to Stickler</a></p>`,
+      <p><a href="/${slug}/">Back to ${name}</a></p>`,
   );
 }

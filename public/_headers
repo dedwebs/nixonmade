@@ -66,6 +66,14 @@
   X-Robots-Tag: noindex
   Referrer-Policy: no-referrer
 
+/fleet-sheets/support/thanks
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+
+/fleet-sheets/support/thanks/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+
 # Thank-you pages.
 /field-kit/thanks
   X-Robots-Tag: noindex

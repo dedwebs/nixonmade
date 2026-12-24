@@ -43,11 +43,12 @@ const PREFIX: Record<ProductSlug, string> = {
 };
 
 /**
- * Free products have no checkout. They are only an R2 key, a filename and a
- * title, and they are never part of the paid catalog: not matched by
- * matchProduct, not valid in a signed download token (isProductSlug).
+ * Free products need no checkout: only an R2 key, a filename and a title.
+ * Stickler was never sold, so it is not in the paid catalog. Fleet Sheets used
+ * to be sold; it stays in the paid catalog too, only so that earlier buyers'
+ * /thanks and /redownload links keep working. Both routes serve the same file.
  */
-export const FREE_PRODUCT_SLUGS = ["stickler"] as const;
+export const FREE_PRODUCT_SLUGS = ["stickler", "fleet-sheets"] as const;
 export type FreeProductSlug = (typeof FREE_PRODUCT_SLUGS)[number];
 
 export type FreeProduct = {
@@ -62,6 +63,13 @@ export type FreeProduct = {
 
 const FREE_PREFIX: Record<FreeProductSlug, string> = {
   stickler: "PRODUCT_STICKLER",
+  "fleet-sheets": "PRODUCT_FLEET_SHEETS",
+};
+
+/** A free key must start with this, so a wrong var can never serve a paid file. */
+const FREE_KEY_PREFIX: Record<FreeProductSlug, string> = {
+  stickler: "stickler/",
+  "fleet-sheets": "FleetSheets-",
 };
 
 export function isProductSlug(value: unknown): value is ProductSlug {
@@ -185,8 +193,7 @@ export function loadFreeProduct(env: Env, slug: FreeProductSlug): FreeProduct | 
   const keyType = mediaTypeForSuffix(key ? fileSuffix(key) : null);
   const fileType = mediaTypeForSuffix(filename ? fileSuffix(filename) : null);
   if (!key || !filename || !keyType || keyType !== fileType) return null;
-  // Free files live under their own prefix, so a wrong var can never serve a paid file.
-  if (!key.startsWith(`${slug}/`)) return null;
+  if (!key.startsWith(FREE_KEY_PREFIX[slug])) return null;
   return {
     slug,
     kind: "free",

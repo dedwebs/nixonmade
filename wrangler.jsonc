@@ -69,8 +69,10 @@
     "PRODUCT_SHIP_KIT_TITLE": "Ship Kit",
     "PRODUCT_FLEET_SHEETS_TEST_LINKS": "plink_1UVfEr9YvevV3dxlpJxulJSC",
     "PRODUCT_FLEET_SHEETS_TEST_PRICES": "price_1UVfCg9YvevV3dxlnfp5voyQ",
-    // Fleet Sheets is the only product on sale. Field Kit and Ship Kit live
-    // lists stay empty, so a live session for those products fails closed.
+    // Fleet Sheets is free: /fleet-sheets/download serves KEY to anyone. The ids
+    // stay only so earlier buyers' /thanks and /redownload links keep working.
+    // Field Kit and Ship Kit live lists stay empty, so a live session for those
+    // products fails closed.
     // R2 object FleetSheets-v1.2.1-macOS.dmg (Fleet Sheets 1.2.1 build 3, notarized)
     // sha256 df11d8883e143383d36254c57f4a3ec4628ce4c63ef0e614463e6bce8f2df603
     // 18438502 bytes
@@ -119,6 +121,9 @@
     // buy/donate.stripe.com URL. Live: plink_1UdJUX9YvevV3dxlxoYUn8Nd, donor picks
     // $5-$500, default $20. /stickler/support/donate and the app's old amount
     // paths (5, 10, 20, other) all redirect here. Empty means they answer 503.
-    "STICKLER_SUPPORT_LINK": "https://donate.stripe.com/bJe9ANbd701cfQ9dVDeQM04"
+    "STICKLER_SUPPORT_LINK": "https://donate.stripe.com/bJe9ANbd701cfQ9dVDeQM04",
+    // Fleet Sheets donations, same rules. Live: plink_1UpwEn9YvevV3dxlJht5gCzd,
+    // donor picks $5-$500, default $20. Empty means Donate answers 503.
+    "FLEET_SHEETS_SUPPORT_LINK": "https://donate.stripe.com/6oUbIVepj29k5bv3gZeQM06"
   }
 }

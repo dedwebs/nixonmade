@@ -10,7 +10,7 @@ import {
 } from "./http";
 import { safeLog } from "./log";
 import { freeBusyPage, freeUnavailablePage, supportUnavailablePage } from "./pages";
-import { loadFreeProduct } from "./products";
+import { loadFreeProduct, type FreeProductSlug } from "./products";
 import { signingSecretOk } from "./sign";
 
 export const DEFAULT_FREE_IP_PER_HOUR = 10;
@@ -19,7 +19,8 @@ export const DEFAULT_APPCAST_IP_PER_HOUR = 120;
 export const DEFAULT_UPDATES_IP_PER_HOUR = 20;
 export const DEFAULT_UPDATES_PER_DAY = 5000;
 export const UPDATES_DAILY_GATE = "updates:stickler:daily";
-export const FREE_DAILY_GATE = "free:stickler:daily";
+/** One daily counter per free product. The per-connection counter is shared. */
+export const freeDailyGate = (slug: FreeProductSlug) => `free:${slug}:daily`;
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 
@@ -71,17 +72,17 @@ export function supportLocation(raw: string | undefined): string | null {
   return `https://${host}/${match[2]}`;
 }
 
-function handleSupport(request: Request, env: Env, url: URL): Response {
+export function handleSupport(request: Request, url: URL, slug: FreeProductSlug, link: string | undefined): Response {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return textResponse(url, "Method not allowed.\n", 405);
   }
-  const target = supportLocation(env.STICKLER_SUPPORT_LINK);
+  const target = supportLocation(link);
   if (!target) {
     // 503, not a redirect: a visitor who chose to give sees plainly that it is not ready.
-    safeLog("stickler_support_unset");
-    return htmlResponse(url, supportUnavailablePage(), 503);
+    safeLog(`${slug}_support_unset`);
+    return htmlResponse(url, supportUnavailablePage(slug), 503);
   }
-  safeLog("stickler_support_redirect");
+  safeLog(`${slug}_support_redirect`);
   return redirectResponse(url, target, 302);
 }
 
@@ -95,40 +96,40 @@ function unavailable(url: URL, status: 404 | 503, head: boolean): Response {
   return htmlResponse(url, head ? "" : freeUnavailablePage(), status);
 }
 
-async function handleDownload(request: Request, env: Env, url: URL): Promise<Response> {
+export async function handleFreeDownload(request: Request, env: Env, url: URL, slug: FreeProductSlug): Promise<Response> {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return textResponse(url, "Method not allowed.\n", 405);
   }
   const head = request.method === "HEAD";
-  const product = loadFreeProduct(env, "stickler");
+  const product = loadFreeProduct(env, slug);
   if (!product) {
-    safeLog("stickler_download_unconfigured");
+    safeLog(`${slug}_download_unconfigured`);
     return unavailable(url, 503, head);
   }
   const secret = env.DOWNLOAD_SIGNING_SECRET;
   const ip = clientIp(request);
   if (!signingSecretOk(secret) || !ip) {
     // Same stance as the paid path: no usable connection id, no download.
-    safeLog("stickler_download_no_identity");
+    safeLog(`${slug}_download_no_identity`);
     return busy(url, 3600, head);
   }
   const ipLimit = readPositiveInt(env.RATE_LIMIT_FREE_IP_PER_HOUR, DEFAULT_FREE_IP_PER_HOUR, 1, 1000);
   const ipGate = env.PURCHASE_GATE.getByName(await hashName("free-ip", secret, ip));
   if (!(await ipGate.hit(ipLimit, HOUR_MS))) {
-    safeLog("stickler_download_rate_ip");
+    safeLog(`${slug}_download_rate_ip`);
     return busy(url, 3600, head);
   }
   if (!head) {
     // The daily cap counts file downloads. HEAD only spends the per-IP counter.
     const dayLimit = readPositiveInt(env.RATE_LIMIT_FREE_PER_DAY, DEFAULT_FREE_PER_DAY, 1, 1_000_000);
-    if (!(await env.PURCHASE_GATE.getByName(FREE_DAILY_GATE).hit(dayLimit, DAY_MS))) {
-      safeLog("stickler_download_rate_daily");
+    if (!(await env.PURCHASE_GATE.getByName(freeDailyGate(slug)).hit(dayLimit, DAY_MS))) {
+      safeLog(`${slug}_download_rate_daily`);
       return busy(url, 3600, head);
     }
   }
   const object = head ? await env.DOWNLOADS.head(product.key) : await env.DOWNLOADS.get(product.key);
   if (!object) {
-    safeLog("stickler_download_missing");
+    safeLog(`${slug}_download_missing`);
     return unavailable(url, 404, head);
   }
   const headers = new Headers({
@@ -140,7 +141,7 @@ async function handleDownload(request: Request, env: Env, url: URL): Promise<Res
   // applySecurityHeaders sets cache-control: no-store. Edge caching is not used:
   // the daily and per-IP counters must see every request.
   applySecurityHeaders(headers, url);
-  safeLog(head ? "stickler_head_ok" : "stickler_download_ok");
+  safeLog(head ? `${slug}_head_ok` : `${slug}_download_ok`);
   return new Response(head ? null : (object as R2ObjectBody).body, { status: 200, headers });
 }
 
@@ -331,9 +332,9 @@ export async function handleStickler(request: Request, env: Env, url: URL): Prom
 }
 
 async function routeStickler(request: Request, env: Env, url: URL): Promise<Response> {
-  if (DOWNLOAD_PATHS.has(url.pathname)) return handleDownload(request, env, url);
+  if (DOWNLOAD_PATHS.has(url.pathname)) return handleFreeDownload(request, env, url, "stickler");
   if (APPCAST_PATHS.has(url.pathname)) return handleAppcast(request, env, url);
   if (url.pathname.startsWith(UPDATES_PREFIX)) return handleUpdate(request, env, url);
-  if (SUPPORT_RE.test(url.pathname)) return handleSupport(request, env, url);
+  if (SUPPORT_RE.test(url.pathname)) return handleSupport(request, url, "stickler", env.STICKLER_SUPPORT_LINK);
   return textResponse(url, "Not found.\n", 404);
 }

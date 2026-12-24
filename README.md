@@ -23,11 +23,20 @@ Stickler is a free product (`kind: free` in `src/products.ts`). It has no Stripe
 - `GET /stickler/support/donate` redirects (302) to `STICKLER_SUPPORT_LINK`, the one pay-what-you-want donation link (live: `plink_1UdJUX9YvevV3dxlxoYUn8Nd`, donor picks $5–$500). `/stickler/support/{5,10,20,other}` are aliases that go to the same link, kept because Stickler 2.0.0 opens them. The var is a Payment Link code or a full `https://buy.stripe.com/<code>` or `https://donate.stripe.com/<code>` URL. The Location is always rebuilt as `https://{buy,donate}.stripe.com/[A-Za-z0-9_]+`, anything else is rejected. Unset or invalid answers 503 "support links aren't set up yet". Other paths fall through to static assets and 404. This id is not part of any product allowlist.
 - `/stickler/`, `/stickler/support/` and `/stickler/support/thanks/` are static pages in `public/`.
 
+## Fleet Sheets (free download and Donate link)
+
+Fleet Sheets used to cost $29 and is now free, with the same routes and limits as Stickler (`src/fleet-sheets.ts`).
+
+- `GET`/`HEAD /fleet-sheets/download` streams `PRODUCT_FLEET_SHEETS_KEY`. The key must start with `FleetSheets-`, so a wrong var can't serve a paid file. It has its own daily counter and shares the per-connection one.
+- `GET /fleet-sheets/support/donate` redirects to `FLEET_SHEETS_SUPPORT_LINK` (live: `plink_1UpwEn9YvevV3dxlJht5gCzd`, donor picks $5–$500). The Mac app and its docs open this path, so keep it. Unset or invalid answers 503.
+- `/fleet-sheets/support/thanks/` is where Stripe sends donors afterwards.
+- The product stays in the paid catalog only so earlier buyers' `/thanks` and `/redownload` links still work.
+
 ## Verified downloads
 
-Field Kit, Ship Kit, and Fleet Sheets are delivered from a private R2 bucket after Stripe confirms the Checkout Session. The bucket is never public. A buyer gets a file link that lasts 15 minutes, and each purchase can be downloaded 5 times.
+Field Kit, Ship Kit, and Fleet Sheets purchases made before it was free are delivered from a private R2 bucket after Stripe confirms the Checkout Session. The bucket is never public. A buyer gets a file link that lasts 15 minutes, and each purchase can be downloaded 5 times.
 
-Fleet Sheets does not have a storefront page in this repo yet. Its file is a signed, stapled disk image, not a zip. Once its Payment Link ids and its R2 object are set, the same `/thanks` page delivers it. Field Kit and Ship Kit stay zips.
+The Fleet Sheets file is a signed, stapled disk image, not a zip. Field Kit and Ship Kit stay zips.
 
 ### Payment Links (do this in Stripe, not in this repo)
 
